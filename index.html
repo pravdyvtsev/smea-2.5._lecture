@@ -1,0 +1,2898 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Тема 2.5. Стратегічний контроль в процесі стратегічних перетворень у підприємництві</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-button: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fdecea;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-soft: #e7f3ed;
+      --warning: #b86e00;
+      --warning-soft: #fdf3dc;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts (Cyrillic-complete editorial + modern sans + monospace) */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout Container */
+    .lecture-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+    }
+    .lecture-shell * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p { margin: 0 0 var(--space-md) 0; }
+    p:last-child { margin-bottom: 0; }
+    .prose-col { max-width: 68ch; }
+
+    /* Dossier bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Academic Hero Header */
+    .lecture-hero {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin-bottom: var(--space-md);
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--secondary);
+      line-height: 1.48;
+      max-width: 66ch;
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Metadata & Figure Cards */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .figure-card-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .figure-card-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .outcomes-band {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .outcome-item {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    /* Sticky Lecture Navigation & Progress Bar */
+    .lecture-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--background);
+      border-top: var(--card-border);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) 0;
+      margin-bottom: var(--space-xl);
+    }
+    .nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 40px;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-link:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .nav-link.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .nav-link.completed::after {
+      content: "✓";
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .nav-link.active.completed::after {
+      color: var(--primary-container);
+    }
+    .nav-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      width: 110px;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Sections */
+    .lecture-section {
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--card-border);
+      scroll-margin-top: 72px;
+    }
+    .lecture-section:last-of-type {
+      border-bottom: none;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      margin-bottom: var(--space-sm);
+      max-width: 34ch;
+    }
+    .section-deck {
+      font-weight: 600;
+      color: var(--secondary);
+      font-size: 1.05rem;
+      margin-bottom: var(--space-lg);
+      max-width: 68ch;
+    }
+    .sub-heading {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin-top: var(--space-xl);
+      margin-bottom: var(--space-md);
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 1rem;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--outline-button);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-done {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Tag chips */
+    .tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .tag-teal {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-pos {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .tag-err {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Two-column asymmetric grids */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Callouts / Asides */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Tasks 8-item compact grid */
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .task-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.925rem;
+    }
+    thead th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+      padding: 0.75rem 1rem;
+      border-bottom: var(--section-rule);
+    }
+    tbody td {
+      padding: 0.8rem 1rem;
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--surface-container); }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    /* Interactive Diagram Containers */
+    .diagram-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    .diagram-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .diagram-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding: var(--space-xs) 0;
+    }
+    .diagram-svg {
+      width: 100%;
+      min-width: 640px;
+      height: auto;
+      display: block;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node rect, .svg-node polygon {
+      transition: fill var(--dur-short) var(--ease-out), stroke var(--dur-short) var(--ease-out);
+    }
+    .svg-node.dimmed { opacity: 0.32; }
+    .svg-edge.dimmed { opacity: 0.2; }
+    .scenario-explain {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      margin-top: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    /* Interactive Criteria Evaluator */
+    .criteria-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) 0;
+      border-bottom: var(--card-border);
+    }
+    .criteria-row:last-child { border-bottom: none; }
+    .input-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    input[type="number"], select {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-button);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.65rem;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      min-height: 40px;
+    }
+    select { padding-right: 1.75rem; }
+
+    /* BSC Interactive Matrix */
+    .bsc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .bsc-card {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+    }
+    .bsc-card:hover { background: var(--surface-container); }
+    .bsc-card.active {
+      border-color: var(--secondary);
+      box-shadow: inset 0 0 0 1.5px var(--secondary);
+      background: var(--secondary-soft);
+    }
+    .bsc-card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.08rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Resistance Antidote Cards */
+    .stereotype-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .stereotype-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .stereotype-btn:hover { background: var(--surface-container); }
+    .stereotype-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Ukrainian Business Cases */
+    .cases-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .case-tab {
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .case-tab:hover { background: var(--surface-container); }
+    .case-tab.active {
+      border-color: var(--secondary);
+      box-shadow: inset 0 -3px 0 var(--primary-container);
+      background: var(--surface-container-low);
+    }
+    .case-company {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .case-sector {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+
+    /* Flashcards */
+    .flashcard-stage {
+      perspective: 1000px;
+      margin-bottom: var(--space-md);
+    }
+    .flashcard {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .flashcard.flipped {
+      background: var(--surface-container);
+      border-top-color: var(--primary-container);
+    }
+    .flashcard-term {
+      font-family: var(--font-headline);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Quiz */
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-button);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      margin-bottom: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) { background: var(--surface-container); }
+    .quiz-option.correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--on-surface);
+    }
+    .quiz-feedback {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+    }
+    .quiz-feedback.ok { background: var(--positive-soft); border-left: 3px solid var(--positive); }
+    .quiz-feedback.bad { background: var(--error-soft); border-left: 3px solid var(--error); }
+
+    /* Literature List */
+    .lit-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .lit-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      gap: var(--space-md);
+      align-items: baseline;
+      font-size: 0.94rem;
+    }
+
+    /* Collapsible details */
+    details.seminar-case {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    details.seminar-case summary {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.08rem;
+      cursor: pointer;
+      color: var(--secondary);
+      list-style-position: outside;
+    }
+    details.seminar-case[open] summary {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--card-border);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .split-grid { grid-template-columns: 1fr; }
+      .bsc-grid { grid-template-columns: 1fr; }
+      .criteria-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .lecture-shell { padding: var(--space-md) var(--space-md) var(--space-2xl); }
+      .nav-progress-wrap { width: 100%; justify-content: space-between; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-section { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lecture-shell">
+    <!-- Academic Header / Google Site Banner -->
+    <header class="lecture-hero" id="top">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">НАВЧАЛЬНИЙ ПОРТАЛ · ЛЕКЦІЯ 2.5</span>
+          <span class="dossier-meta">ДИСЦИПЛІНА «СТРАТЕГІЧНЕ УПРАВЛІННЯ ПІДПРИЄМНИЦЬКОЮ ДІЯЛЬНІСТЮ»</span>
+        </div>
+        <span class="dossier-meta">ОБСЯГ: 2 АКАД. ГОД. (90 ХВ)</span>
+      </div>
+
+      <h1 class="hero-title">Стратегічний контроль в процесі стратегічних перетворень у підприємництві</h1>
+      <p class="standfirst">
+        Як система стратегічного контролінгу забезпечує зворотний зв’язок між задумом і реалізацією, які критерії та моделі оцінюють життєздатність стратегії та як подолати опір персоналу під час організаційних трансформацій.
+      </p>
+
+      <div class="meta-grid">
+        <div class="figure-card">
+          <span class="figure-card-label">Спеціальність / Рівень</span>
+          <div class="figure-card-val">Бакалаврат</div>
+          <div class="figure-card-sub">073 «Менеджмент» · 076 «Підприємництво та торгівля»</div>
+        </div>
+        <div class="figure-card">
+          <span class="figure-card-label">Регламент заняття</span>
+          <div class="figure-card-val">90 хвилин</div>
+          <div class="figure-card-sub">20 + 25 + 20 + 25 хв за чотирма навчальними питаннями</div>
+        </div>
+        <div class="figure-card">
+          <span class="figure-card-label">Ключовий фокус</span>
+          <div class="figure-card-val">Контроль ⇄ Зміни</div>
+          <div class="figure-card-sub">ЗСП (BSC), EVA, матриця KPI, рівні змін і стилі за А. Буржуа</div>
+        </div>
+        <div class="figure-card">
+          <span class="figure-card-label">Базові джерела курсу</span>
+          <div class="figure-card-val">3 підручники</div>
+          <div class="figure-card-sub">Тарасенко С. І. (2026), Ковальчук К. Ф. (2018), Смірнова К. В. (2017)</div>
+        </div>
+      </div>
+
+      <div class="outcomes-band">
+        <div class="outcome-item">
+          <span class="index-num">01</span>
+          <div>
+            <strong>Знати та розрізняти:</strong>
+            <div class="figure-card-sub">сутність стратегічного контролю, його відмінність від оперативного контролінгу, рівні стратегічних змін та причини опору персоналу.</div>
+          </div>
+        </div>
+        <div class="outcome-item">
+          <span class="index-num">02</span>
+          <div>
+            <strong>Вміти оцінювати:</strong>
+            <div class="figure-card-sub">ефективність стратегії за п’ятьма критеріями, системою BSC (4 перспективи), матрицею KPI та економічною доданою вартістю (EVA).</div>
+          </div>
+        </div>
+        <div class="outcome-item">
+          <span class="index-num">03</span>
+          <div>
+            <strong>Ухвалювати рішення:</strong>
+            <div class="figure-card-sub">обирати стиль лідерства за А. Буржуа та інструменти агентів змін на прикладі трансформацій українських компаній.</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Lecture Navigation + Progress Bar -->
+    <nav class="lecture-nav" aria-label="Навігація по навчальних питаннях лекції">
+      <div class="nav-inner">
+        <div class="nav-links" id="lecture-nav-links">
+          <a href="#q1" class="nav-link active" data-sec="q1">01 Контроль (20 хв)</a>
+          <a href="#q2" class="nav-link" data-sec="q2">02 Оцінка та BSC (25 хв)</a>
+          <a href="#q3" class="nav-link" data-sec="q3">03 Рівні змін (20 хв)</a>
+          <a href="#q4" class="nav-link" data-sec="q4">04 Опір і стилі (25 хв)</a>
+          <a href="#cases" class="nav-link" data-sec="cases">Кейси (UA)</a>
+          <a href="#quiz" class="nav-link" data-sec="quiz">Самоконтроль</a>
+        </div>
+        <div class="nav-progress-wrap">
+          <span id="progress-label">Опрацьовано: 0 / 4 питань</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <!-- ========================================================= -->
+      <!-- QUESTION 1                                                -->
+      <!-- ========================================================= -->
+      <section class="lecture-section reveal-section" id="q1">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="dossier-pill">ПИТАННЯ 01</span>
+            <span class="dossier-meta">ТАЙМІНГ: 00–20 ХВ · ЗА ТАРАСЕНКО С. І. ТА КОВАЛЬЧУКОМ К. Ф.</span>
+          </div>
+          <button type="button" class="btn btn-sm" id="mark-q1" onclick="toggleSectionComplete('q1')">Позначити як опрацьоване</button>
+        </div>
+
+        <h2 class="section-title">Мета, завдання, функції та етапи стратегічного контролю в управлінні діяльністю підприємства</h2>
+        <p class="section-deck">
+          Розроблення навіть бездоганної стратегії не гарантує досягнення поставлених цілей: стратегічний контроль перетворює стратегічне управління на керовану систему зі стійким зворотним зв’язком.
+        </p>
+
+        <div class="split-grid">
+          <div class="prose-col">
+            <p>
+              В умовах нестабільного ринкового середовища підприємства змушені безперервно адаптуватися до змін у технологіях, поведінці споживачів, конкуренції та державному регулюванні. За визначенням Тарасенко С. І., <strong>стратегічний контроль</strong> — це система спостереження, оцінювання та коригування процесу реалізації стратегії підприємства з метою забезпечення досягнення стратегічних цілей в умовах змін зовнішнього та внутрішнього середовища.
+            </p>
+            <p>
+              Як підкреслює Ковальчук К. Ф., контроль (від фр. <em>controle</em> — перевірка) є функцією стратегічного управління, що передбачає діагностику діяльності об’єкта управління, оцінку результатів реалізації стратегії та перевірку відповідності стану підприємства поставленим орієнтирам. Головне призначення стратегічного контролю — не просто зафіксувати минулі помилки, а <strong>вчасно виявити відхилення та з’ясувати, чи приведе поточна траєкторія до досягнення стратегічних цілей</strong>, а якщо ні — що саме потрібно змінити в поведінці компанії.
+            </p>
+          </div>
+          <aside class="aside-box">
+            <div class="aside-title">Ключова теза лекції</div>
+            <p>
+              Стратегічний контроль — це не «пошук винних», а <strong>навігаційний механізм зворотного зв’язку</strong> між керуючою і керованою системами, який зменшує витрати на здійснення стратегії та скорочує час перебудови підприємства при зміні умов середовища.
+            </p>
+          </aside>
+        </div>
+
+        <h3 class="sub-heading">Чотири базові елементи системи стратегічного контролю (за Ковальчуком К. Ф.)</h3>
+        <div class="card-grid-4">
+          <div class="figure-card">
+            <span class="figure-card-label">Елемент 01</span>
+            <div class="figure-card-val">Система показників</div>
+            <p class="figure-card-sub">Набір стратегічних та проміжних індикаторів (фінансових і нефінансових), за якими оцінюється перебіг реалізації стратегії.</p>
+          </div>
+          <div class="figure-card">
+            <span class="figure-card-label">Елемент 02</span>
+            <div class="figure-card-val">Вимірювання і моніторинг</div>
+            <p class="figure-card-sub">Механізм систематичного відстеження стану параметрів контролю на базі управлінської, фінансової та ринкової звітності.</p>
+          </div>
+          <div class="figure-card">
+            <span class="figure-card-label">Елемент 03</span>
+            <div class="figure-card-val">Порівняння з нормою</div>
+            <p class="figure-card-sub">Зіставлення реального стану контрольованих параметрів із бажаним (запланованим) та визначення масштабу відхилень.</p>
+          </div>
+          <div class="figure-card">
+            <span class="figure-card-label">Елемент 04</span>
+            <div class="figure-card-val">Оцінка і коригування</div>
+            <p class="figure-card-sub">Інтерпретація причин розривів і вироблення управлінських рішень: від оперативних поправок до перегляду стратегії.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Вісім завдань стратегічного контролю (за Тарасенко С. І.)</h3>
+        <div class="tasks-grid">
+          <div class="task-item"><span class="index-num">01</span><span>Оцінювання ступеня досягнення стратегічних цілей підприємства.</span></div>
+          <div class="task-item"><span class="index-num">02</span><span>Виявлення відхилень між запланованими та фактичними результатами.</span></div>
+          <div class="task-item"><span class="index-num">03</span><span>Постійний моніторинг змін зовнішнього макро- і галузевого середовища.</span></div>
+          <div class="task-item"><span class="index-num">04</span><span>Контроль реалізації стратегічних програм та інвестиційних проєктів.</span></div>
+          <div class="task-item"><span class="index-num">05</span><span>Оцінювання ефективності використання ресурсів і потенціалу (СПП).</span></div>
+          <div class="task-item"><span class="index-num">06</span><span>Раннє виявлення нових ринкових можливостей та «слабких сигналів» загроз.</span></div>
+          <div class="task-item"><span class="index-num">07</span><span>Забезпечення стійкого зворотного зв’язку між плануванням і виконанням.</span></div>
+          <div class="task-item"><span class="index-num">08</span><span>Формування обґрунтованих підстав для запуску стратегічних змін.</span></div>
+        </div>
+
+        <h3 class="sub-heading">Порівняння стратегічного та оперативного контролю (контролінгу)</h3>
+        <div class="diagram-panel">
+          <div class="diagram-header">
+            <div>
+              <strong>Інтерактивна порівняльна матриця</strong>
+              <div class="figure-card-sub">Оберіть галузевий контекст, щоб побачити практичне розмежування функцій контролю</div>
+            </div>
+            <div class="btn-group" role="group" aria-label="Фільтр галузевого прикладу">
+              <button type="button" class="btn btn-sm btn-primary" id="ctrl-ctx-general" onclick="setControlContext('general')">Загальна теорія</button>
+              <button type="button" class="btn btn-sm" id="ctrl-ctx-retail" onclick="setControlContext('retail')">Приклад: Рітейл</button>
+              <button type="button" class="btn btn-sm" id="ctrl-ctx-it" onclick="setControlContext('it')">Приклад: ІТ / Сервіси</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 22%;">Критерій порівняння</th>
+                  <th style="width: 39%;">Стратегічний контроль</th>
+                  <th style="width: 39%;">Оперативний контроль (контролінг)</th>
+                </tr>
+              </thead>
+              <tbody id="control-compare-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">П’ять етапів проведення та алгоритм контролю відхилень</h3>
+        <div class="diagram-panel">
+          <div class="diagram-header">
+            <div>
+              <strong>Алгоритм процесу стратегічного контролю та ухвалення коригувальних рішень</strong>
+              <div class="figure-card-sub">Натисніть на сценарій або вузол схеми, щоб простежити логіку зворотного зв’язку</div>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-sm btn-primary" id="algo-btn-all" onclick="highlightAlgoScenario('all')">Увесь цикл</button>
+              <button type="button" class="btn btn-sm" id="algo-btn-ok" onclick="highlightAlgoScenario('ok')">Сценарій А: Норма</button>
+              <button type="button" class="btn btn-sm" id="algo-btn-op" onclick="highlightAlgoScenario('op')">Сценарій Б: Збій виконання</button>
+              <button type="button" class="btn btn-sm" id="algo-btn-strat" onclick="highlightAlgoScenario('strat')">Сценарій В: Зміна середовища</button>
+            </div>
+          </div>
+
+          <div class="diagram-svg-wrap">
+            <svg class="diagram-svg" viewBox="0 0 920 310" role="img" aria-label="Блок-діаграма 5 етапів стратегічного контролю та розгалуження рішень при відхиленнях">
+              <!-- Arrows -->
+              <g id="algo-edges" stroke="var(--outline)" stroke-width="1.75" fill="none">
+                <line class="svg-edge" data-sc="all ok op strat" x1="168" y1="68" x2="196" y2="68" />
+                <polygon class="svg-edge" data-sc="all ok op strat" points="196,63 206,68 196,73" fill="var(--outline)" />
+
+                <line class="svg-edge" data-sc="all ok op strat" x1="364" y1="68" x2="392" y2="68" />
+                <polygon class="svg-edge" data-sc="all ok op strat" points="392,63 402,68 392,73" fill="var(--outline)" />
+
+                <line class="svg-edge" data-sc="all ok op strat" x1="560" y1="68" x2="588" y2="68" />
+                <polygon class="svg-edge" data-sc="all ok op strat" points="588,63 598,68 588,73" fill="var(--outline)" />
+
+                <!-- Decision branches from Node 3/Check -->
+                <path class="svg-edge" data-sc="all ok" d="M 678 106 L 678 138 L 170 138 L 170 178" stroke="var(--positive)" />
+                <polygon class="svg-edge" data-sc="all ok" points="165,178 170,188 175,178" fill="var(--positive)" />
+
+                <path class="svg-edge" data-sc="all op" d="M 678 106 L 678 138 L 460 138 L 460 178" stroke="var(--warning)" />
+                <polygon class="svg-edge" data-sc="all op" points="455,178 460,188 465,178" fill="var(--warning)" />
+
+                <path class="svg-edge" data-sc="all strat" d="M 678 106 L 678 138 L 760 138 L 760 178" stroke="var(--error)" />
+                <polygon class="svg-edge" data-sc="all strat" points="755,178 760,188 765,178" fill="var(--error)" />
+
+                <!-- Feedback loops back to Step 1 & Step 2 -->
+                <path class="svg-edge" data-sc="all strat" d="M 850 232 L 892 232 L 892 288 L 88 288 L 88 108" stroke="var(--error)" stroke-dasharray="5 4" />
+                <polygon class="svg-edge" data-sc="all strat" points="83,108 88,98 93,108" fill="var(--error)" />
+
+                <path class="svg-edge" data-sc="all op" d="M 460 256 L 460 272 L 285 272 L 285 108" stroke="var(--warning)" stroke-dasharray="5 4" />
+                <polygon class="svg-edge" data-sc="all op" points="280,108 285,98 290,108" fill="var(--warning)" />
+              </g>
+
+              <!-- Nodes -->
+              <g class="svg-node" data-sc="all ok op strat" onclick="highlightAlgoScenario('all')">
+                <rect x="12" y="28" width="156" height="72" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2" />
+                <text x="24" y="48" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">ЕТАП 1</text>
+                <text x="24" y="67" font-family="var(--font-body)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Стандарти та KPI</text>
+                <text x="24" y="84" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Рентабельність, частка ринку</text>
+              </g>
+
+              <g class="svg-node" data-sc="all ok op strat" onclick="highlightAlgoScenario('all')">
+                <rect x="208" y="28" width="156" height="72" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2" />
+                <text x="220" y="48" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">ЕТАП 2</text>
+                <text x="220" y="67" font-family="var(--font-body)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Збір інформації</text>
+                <text x="220" y="84" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Звітність, ринок, конкуренти</text>
+              </g>
+
+              <g class="svg-node" data-sc="all ok op strat" onclick="highlightAlgoScenario('all')">
+                <rect x="404" y="28" width="156" height="72" rx="4" fill="var(--surface-container-low)" stroke="var(--data-1)" stroke-width="2" />
+                <text x="416" y="48" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--secondary)">ЕТАП 3</text>
+                <text x="416" y="67" font-family="var(--font-body)" font-size="12.5" font-weight="700" fill="var(--on-surface)">Вимір і порівняння</text>
+                <text x="416" y="84" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Факт vs План (дельта Δ)</text>
+              </g>
+
+              <g class="svg-node" data-sc="all ok op strat" onclick="highlightAlgoScenario('all')">
+                <rect x="600" y="28" width="166" height="78" rx="4" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="2" />
+                <text x="612" y="48" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--on-primary-container)">ЕТАП 4 · ОЦІНКА</text>
+                <text x="612" y="68" font-family="var(--font-body)" font-size="12.5" font-weight="700" fill="var(--on-primary-container)">Аналіз відхилень</text>
+                <text x="612" y="86" font-family="var(--font-body)" font-size="11" fill="var(--on-primary-container)">Допустиме чи критичне?</text>
+              </g>
+
+              <!-- Outcome 1 -->
+              <g class="svg-node" data-sc="all ok" onclick="highlightAlgoScenario('ok')">
+                <rect x="44" y="190" width="248" height="66" rx="4" fill="var(--positive-soft)" stroke="var(--positive)" stroke-width="2" />
+                <text x="58" y="211" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--positive)">ГІЛКА А · ВІДХИЛЕННЯ В МЕЖАХ НОРМИ</text>
+                <text x="58" y="230" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">Продовження обраної стратегії</text>
+                <text x="58" y="246" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Підтримка поточного курсу та мотивації</text>
+              </g>
+
+              <!-- Outcome 2 -->
+              <g class="svg-node" data-sc="all op" onclick="highlightAlgoScenario('op')">
+                <rect x="328" y="190" width="264" height="66" rx="4" fill="var(--warning-soft)" stroke="var(--warning)" stroke-width="2" />
+                <text x="342" y="211" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--warning)">ГІЛКА Б · ЕТАП 5А (ЛОКАЛЬНИЙ ЗБІЙ)</text>
+                <text x="342" y="230" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">Коригування дій і ресурсів</text>
+                <text x="342" y="246" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Посилення виконання без зміни стратегії</text>
+              </g>
+
+              <!-- Outcome 3 -->
+              <g class="svg-node" data-sc="all strat" onclick="highlightAlgoScenario('strat')">
+                <rect x="628" y="190" width="244" height="66" rx="4" fill="var(--error-soft)" stroke="var(--error)" stroke-width="2" />
+                <text x="642" y="211" font-family="var(--font-label)" font-size="11" font-weight="700" fill="var(--error)">ГІЛКА В · ЕТАП 5Б (СТРАТЕГІЧНИЙ РОЗРИВ)</text>
+                <text x="642" y="230" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">Перегляд стандартів і стратегії</text>
+                <text x="642" y="246" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">Запуск стратегічних змін у компанії</text>
+              </g>
+            </svg>
+          </div>
+          <div class="scenario-explain" id="algo-explain-box">
+            <strong>Повний цикл контролю (Етапи 1–5):</strong> Після встановлення вимірних стандартів (Етап 1) і збору достовірної ринкової та внутрішньої інформації (Етап 2) здійснюється порівняння факту з планом (Етап 3). На Етапі 4 визначається причина розриву, що веде до одного з трьох управлінських рішень на Етапі 5.
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- QUESTION 2                                                -->
+      <!-- ========================================================= -->
+      <section class="lecture-section reveal-section" id="q2">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="dossier-pill">ПИТАННЯ 02</span>
+            <span class="dossier-meta">ТАЙМІНГ: 20–45 ХВ · МЕТОДИ ОЦІНЮВАННЯ ТА КРИТЕРІЇ ЕФЕКТИВНОСТІ</span>
+          </div>
+          <button type="button" class="btn btn-sm" id="mark-q2" onclick="toggleSectionComplete('q2')">Позначити як опрацьоване</button>
+        </div>
+
+        <h2 class="section-title">Методи оцінювання обраних підприємством стратегій та критерії їх ефективності</h2>
+        <p class="section-deck">
+          Високий обсяг продажів ще не означає ефективності стратегії: оцінювання має поєднувати фінансову результативність (EVA, NPV) зі збалансованими нефінансовими індикаторами (BSC, KPI, піраміда ефективності).
+        </p>
+
+        <div class="card-grid-2">
+          <div class="figure-card">
+            <span class="figure-card-label">Поняття 01 · Що отримано?</span>
+            <div class="figure-card-val">Результативність стратегії</div>
+            <p class="figure-card-sub">
+              Абсолютний факт досягнення поставлених цілей (наприклад, приріст виторгу на 20%, відкриття 10 філій). Відповідає на запитання: <em>«Чи зробили ми те, що планували?»</em>. Але результату можна досягти надмірною ціною ресурсів.
+            </p>
+          </div>
+          <div class="figure-card">
+            <span class="figure-card-label">Поняття 02 · Якою ціною та наскільки стійко?</span>
+            <div class="figure-card-val">Ефективність стратегії</div>
+            <p class="figure-card-sub">
+              Співвідношення отриманих результатів із витраченими ресурсами, прийнятим ризиком, динамікою середовища та вартістю капіталу. Ефективна стратегія за Тарасенко С. І. є <strong>результативною, гнучкою, ресурсно забезпеченою, конкурентоспроможною, економічно доцільною та адаптивною</strong>.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">П’ять критеріїв оцінювання стратегії (тест на життєздатність за Тарасенко С. І.)</h3>
+        <div class="diagram-panel">
+          <div class="split-grid">
+            <div>
+              <p class="figure-card-sub" style="margin-bottom: var(--space-md);">
+                Оцініть умовну або реальну стратегію підприємства за п’ятьма обов’язковими критеріями від 1 (низько) до 5 (відмінно):
+              </p>
+              <div class="criteria-row">
+                <div>
+                  <strong>1. Послідовність</strong>
+                  <div class="figure-card-sub">Цілі нижчого рівня не суперечать генеральній меті компанії.</div>
+                </div>
+                <div>
+                  <label class="input-label" for="crit-consistency">Оцінка: <span id="val-consistency">4</span> / 5</label>
+                  <input type="range" id="crit-consistency" min="1" max="5" value="4" oninput="updateCriteriaScore()">
+                </div>
+              </div>
+              <div class="criteria-row">
+                <div>
+                  <strong>2. Узгодженість із середовищем</strong>
+                  <div class="figure-card-sub">Стратегія враховує макротренди (PEST) та конкурентні сили ринку.</div>
+                </div>
+                <div>
+                  <label class="input-label" for="crit-consonance">Оцінка: <span id="val-consonance">4</span> / 5</label>
+                  <input type="range" id="crit-consonance" min="1" max="5" value="4" oninput="updateCriteriaScore()">
+                </div>
+              </div>
+              <div class="criteria-row">
+                <div>
+                  <strong>3. Здійсненність</strong>
+                  <div class="figure-card-sub">Наявні фінансові, кадрові, технологічні ресурси й компетенції.</div>
+                </div>
+                <div>
+                  <label class="input-label" for="crit-feasibility">Оцінка: <span id="val-feasibility">3</span> / 5</label>
+                  <input type="range" id="crit-feasibility" min="1" max="5" value="3" oninput="updateCriteriaScore()">
+                </div>
+              </div>
+              <div class="criteria-row">
+                <div>
+                  <strong>4. Конкурентна перевага</strong>
+                  <div class="figure-card-sub">Створює або утримує унікальну перевагу в галузі.</div>
+                </div>
+                <div>
+                  <label class="input-label" for="crit-advantage">Оцінка: <span id="val-advantage">5</span> / 5</label>
+                  <input type="range" id="crit-advantage" min="1" max="5" value="5" oninput="updateCriteriaScore()">
+                </div>
+              </div>
+              <div class="criteria-row">
+                <div>
+                  <strong>5. Прийнятність ризику</strong>
+                  <div class="figure-card-sub">Рівень закладеного ризику прийнятний для власників та стейкхолдерів.</div>
+                </div>
+                <div>
+                  <label class="input-label" for="crit-risk">Оцінка: <span id="val-risk">3</span> / 5</label>
+                  <input type="range" id="crit-risk" min="1" max="5" value="3" oninput="updateCriteriaScore()">
+                </div>
+              </div>
+            </div>
+
+            <div class="aside-box" id="criteria-verdict-box">
+              <div class="aside-title">Висновок експрес-аудиту стратегії</div>
+              <div style="font-family: var(--font-headline); font-size: 2.1rem; font-weight: 700; color: var(--on-surface); margin-bottom: var(--space-xs);" id="crit-total-readout">19 / 25</div>
+              <div id="crit-status-tag" style="margin-bottom: var(--space-sm);"><span class="tag tag-pos">ВИСОКА ЖИТТЄЗДАТНІСТЬ</span></div>
+              <p id="crit-advice-text">
+                Стратегія збалансована. Найслабші зони — «Здійсненність» (3/5) та «Прийнятність ризику» (3/5): варто закласти резервний план фінансування.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Збалансована система показників (ЗСП / Balanced Scorecard, BSC)</h3>
+        <div class="split-grid">
+          <div class="diagram-panel" style="margin-top: 0;">
+            <div class="figure-card-sub" style="margin-bottom: var(--space-sm);">
+              Оберіть перспективу BSC (Д. Нортон і Р. Каплан) — вони утворюють причинно-наслідковий ланцюг від компетенцій персоналу до фінансового результату:
+            </div>
+            <div class="bsc-grid">
+              <button type="button" class="bsc-card active" id="bsc-btn-finance" onclick="selectBscPerspective('finance')">
+                <span class="index-num">01</span>
+                <div class="bsc-card-title">Фінансова перспектива</div>
+                <div class="figure-card-sub">Як нас оцінюють власники й інвестори?</div>
+              </button>
+              <button type="button" class="bsc-card" id="bsc-btn-clients" onclick="selectBscPerspective('clients')">
+                <span class="index-num">02</span>
+                <div class="bsc-card-title">Клієнтська перспектива</div>
+                <div class="figure-card-sub">Яку цінність ми створюємо для споживачів?</div>
+              </button>
+              <button type="button" class="bsc-card" id="bsc-btn-process" onclick="selectBscPerspective('process')">
+                <span class="index-num">03</span>
+                <div class="bsc-card-title">Внутрішні бізнес-процеси</div>
+                <div class="figure-card-sub">У яких процесах маємо бути найкращими?</div>
+              </button>
+              <button type="button" class="bsc-card" id="bsc-btn-learning" onclick="selectBscPerspective('learning')">
+                <span class="index-num">04</span>
+                <div class="bsc-card-title">Навчання та розвиток</div>
+                <div class="figure-card-sub">Як підтримуємо здатність до інновацій і змін?</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="figure-card" id="bsc-detail-panel">
+            <span class="figure-card-label" id="bsc-detail-tag">ПЕРСПЕКТИВА 01 / 04</span>
+            <h4 style="font-size: 1.25rem; margin-bottom: var(--space-sm);" id="bsc-detail-title">Фінансова перспектива</h4>
+            <p id="bsc-detail-desc"></p>
+            <div style="margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--card-border);">
+              <span class="figure-card-label">Ключові індикатори (KPI):</span>
+              <ul id="bsc-detail-kpis" style="margin: var(--space-xs) 0 0 1.2rem; padding: 0;"></ul>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Матриця KPI: декомпозиція стратегії на рівень операційного управління</h3>
+        <div class="diagram-panel">
+          <div class="diagram-header">
+            <div>
+              <strong>Інтерактивна матриця KPI (приклад виробничо-торговельного підприємства)</strong>
+              <div class="figure-card-sub">Змініть фактичні значення KPI, щоб побачити вплив на підсумковий інтегральний індекс реалізації стратегії</div>
+            </div>
+            <div style="text-align: right;">
+              <span class="figure-card-label" style="margin-bottom: 0;">Інтегральний індекс KPI</span>
+              <div style="font-family: var(--font-headline); font-size: 1.6rem; font-weight: 700; color: var(--secondary);" id="kpi-total-index">101.3%</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Показник ефективності (KPI)</th>
+                  <th>Перспектива BSC</th>
+                  <th class="num-cell">Вага (%)</th>
+                  <th class="num-cell">План</th>
+                  <th class="num-cell">Факт (редагується)</th>
+                  <th class="num-cell">Виконання</th>
+                </tr>
+              </thead>
+              <tbody id="kpi-matrix-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="split-grid" style="margin-top: var(--space-xl);">
+          <!-- EVA Calculator -->
+          <div class="diagram-panel" style="margin-top: 0;">
+            <span class="tag">КОНЦЕПЦІЯ EVA · СТУАРТ / КОУПЛЕНД</span>
+            <h4 style="font-size: 1.25rem; margin: var(--space-sm) 0;">Економічна додана вартість (EVA)</h4>
+            <p class="figure-card-sub" style="margin-bottom: var(--space-md);">
+              EVA показує, чи створює стратегія реальну вартість понад альтернативну вартість капіталу: <strong>EVA = NOPAT − (IC × WACC)</strong>, де NOPAT — чистий операційний прибуток після податків, IC — інвестований капітал, WACC — середньозважена вартість капіталу.
+            </p>
+            <div class="btn-group" style="margin-bottom: var(--space-md);">
+              <button type="button" class="btn btn-sm" onclick="setEvaPreset(1800, 10000, 14)">Сценарій: Створення вартості</button>
+              <button type="button" class="btn btn-sm" onclick="setEvaPreset(1100, 10000, 15)">Сценарій: Прибуток є, але EVA &lt; 0</button>
+            </div>
+            <div class="card-grid-2" style="gap: var(--space-sm); margin-bottom: var(--space-md);">
+              <div>
+                <label class="input-label" for="eva-nopat">NOPAT (тис. грн)</label>
+                <input type="number" id="eva-nopat" value="1800" min="0" step="100" oninput="calcEva()" style="width: 100%;">
+              </div>
+              <div>
+                <label class="input-label" for="eva-ic">Інвестований капітал IC (тис. грн)</label>
+                <input type="number" id="eva-ic" value="10000" min="100" step="500" oninput="calcEva()" style="width: 100%;">
+              </div>
+            </div>
+            <div style="margin-bottom: var(--space-md);">
+              <label class="input-label" for="eva-wacc">Вартість капіталу WACC (%): <span id="eva-wacc-val">14</span>%</label>
+              <input type="range" id="eva-wacc" min="5" max="30" value="14" oninput="calcEva()">
+            </div>
+            <div class="aside-box" id="eva-result-box">
+              <div class="aside-title">Результат розрахунку</div>
+              <div style="font-family: var(--font-headline); font-size: 1.5rem; font-weight: 700;" id="eva-val-text">+400 тис. грн</div>
+              <div class="figure-card-sub" id="eva-interpret">ROIC (18.0%) перевищує WACC (14.0%) — стратегія генерує економічний прибуток для власників.</div>
+            </div>
+          </div>
+
+          <!-- Performance Pyramid SVG -->
+          <div class="diagram-panel" style="margin-top: 0;">
+            <span class="tag tag-teal">МОДЕЛЬ К. МАКНЕЙРА, Р. ЛІНЧА, К. КРОССА</span>
+            <h4 style="font-size: 1.25rem; margin: var(--space-sm) 0;">Піраміда ефективності та комплексні моделі</h4>
+            <p class="figure-card-sub" style="margin-bottom: var(--space-sm);">
+              Піраміда поєднує зовнішню орієнтацію на споживача (ліва сторона) та внутрішню операційну ефективність (права сторона). Також у практиці використовують <strong>модель Лоренца Мейсела</strong> (акцент на людських ресурсах) і портфельні матриці (<strong>BCG, GE/McKinsey, ADL</strong>) та інвестиційні критерії (<strong>NPV, IRR, PI</strong>).
+            </p>
+            <svg viewBox="0 0 460 270" style="width: 100%; height: auto; display: block;" role="img" aria-label="Піраміда ефективності: 4 рівні від корпоративного бачення до операційних показників">
+              <!-- Level 1: Top -->
+              <polygon points="230,12 168,68 292,68" fill="var(--primary)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="230" y="52" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--on-primary)">Корпоративне бачення</text>
+
+              <!-- Level 2 -->
+              <polygon points="168,68 108,128 230,128 230,68" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="1.5" />
+              <text x="172" y="106" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--secondary)">Ринок</text>
+              <polygon points="230,68 230,128 352,128 292,68" fill="var(--tertiary-soft)" stroke="var(--tertiary)" stroke-width="1.5" />
+              <text x="288" y="106" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="700" fill="var(--tertiary)">Фінанси</text>
+
+              <!-- Level 3 -->
+              <polygon points="108,128 52,190 172,190 189,128" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.25" />
+              <text x="122" y="156" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="600" fill="var(--on-surface)">Задоволеність</text>
+              <text x="122" y="170" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="600" fill="var(--on-surface)">клієнта</text>
+
+              <polygon points="189,128 172,190 288,190 271,128" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.25" />
+              <text x="230" y="164" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="700" fill="var(--on-primary-container)">Гнучкість</text>
+
+              <polygon points="271,128 288,190 408,190 352,128" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.25" />
+              <text x="338" y="156" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="600" fill="var(--on-surface)">Продуктивність</text>
+              <text x="338" y="170" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="600" fill="var(--on-surface)">праці та ресурсів</text>
+
+              <!-- Level 4: Base -->
+              <rect x="24" y="190" width="100" height="52" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.25" />
+              <text x="74" y="220" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--on-surface)">ЯКІСТЬ</text>
+
+              <rect x="124" y="190" width="106" height="52" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.25" />
+              <text x="177" y="220" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--on-surface)">ДОСТАВКА</text>
+
+              <rect x="230" y="190" width="106" height="52" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.25" />
+              <text x="283" y="214" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-surface)">ТРИВАЛІСТЬ</text>
+              <text x="283" y="228" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-surface)">ЦИКЛУ</text>
+
+              <rect x="336" y="190" width="100" height="52" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.25" />
+              <text x="386" y="220" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--on-surface)">ВИТРАТИ</text>
+
+              <text x="24" y="260" font-family="var(--font-label)" font-size="9.5" fill="var(--secondary)">◀ ЗОВНІШНЯ ЕФЕКТИВНІСТЬ</text>
+              <text x="436" y="260" text-anchor="end" font-family="var(--font-label)" font-size="9.5" fill="var(--tertiary)">ВНУТРІШНЯ ЕФЕКТИВНІСТЬ ▶</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- QUESTION 3                                                -->
+      <!-- ========================================================= -->
+      <section class="lecture-section reveal-section" id="q3">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="dossier-pill">ПИТАННЯ 03</span>
+            <span class="dossier-meta">ТАЙМІНГ: 45–65 ХВ · СУТНІСТЬ, КЛАСИФІКАЦІЯ ТА РІВНІ ЗМІН</span>
+          </div>
+          <button type="button" class="btn btn-sm" id="mark-q3" onclick="toggleSectionComplete('q3')">Позначити як опрацьоване</button>
+        </div>
+
+        <h2 class="section-title">Сутність, класифікація та рівні стратегічних змін у підприємництві</h2>
+        <p class="section-deck">
+          Без організаційних перетворень навіть бездоганно сформульована стратегія зазнає поразки — стратегічні зміни є ключем до її втілення та переходу підприємства в якісно новий стан.
+        </p>
+
+        <div class="split-grid">
+          <div class="prose-col">
+            <p>
+              <strong>Стратегічні зміни</strong> виникають або як відповідь на бурхливий розвиток зовнішнього ринку, або як наслідок перегляду цільових орієнтирів підприємства. На відміну від тактичних поправок (локальне коригування графіка чи знижок), стратегічні зміни стосуються базових аспектів діяльності компанії: бізнес-моделі, структури, технологій, портфеля продуктів та організаційної культури.
+            </p>
+            <p>
+              За Тарасенко С. І., стратегічним змінам притаманні <strong>шість ключових характеристик</strong>: довгостроковий характер, комплексність (охоплення всієї системи), суттєвість впливу на функціонування, спрямованість на досягнення стратегічних цілей, адаптивність до середовища та наявність ризику й невизначеності результату.
+            </p>
+          </div>
+          <div class="aside-box">
+            <div class="aside-title">Класифікація змін (за Тарасенко С. І.)</div>
+            <p style="margin-bottom: var(--space-sm);"><strong>За глибиною перетворень:</strong></p>
+            <ul style="margin: 0 0 var(--space-sm) 1.2rem; padding: 0;">
+              <li><strong>Часткові</strong> — модернізація обладнання, оновлення маркетингової політики чи окремих процедур.</li>
+              <li><strong>Радикальні</strong> — реструктуризація, реінжиніринг бізнес-процесів, зміна бізнес-моделі.</li>
+            </ul>
+            <p style="margin-bottom: var(--space-xs);"><strong>За масштабами:</strong> локальні (окремий підрозділ), комплексні (уся організація), трансформаційні (докорінне переосмислення місії та діяльності).</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Ієрархія трьох рівнів стратегічних змін (за Ковальчуком К. Ф.)</h3>
+        <div class="diagram-panel">
+          <div class="diagram-header">
+            <div>
+              <strong>Порівняння рівнів змін за глибиною та складністю управління</strong>
+              <div class="figure-card-sub">Відфільтруйте матрицю за типовим управлінським тригером, щоб побачити наслідки для компанії</div>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-sm btn-primary" id="lvl-btn-all" onclick="filterChangeLevels('all')">Усі 3 рівні</button>
+              <button type="button" class="btn btn-sm" id="lvl-btn-1" onclick="filterChangeLevels('1')">1. Помірні</button>
+              <button type="button" class="btn btn-sm" id="lvl-btn-2" onclick="filterChangeLevels('2')">2. Радикальні</button>
+              <button type="button" class="btn btn-sm" id="lvl-btn-3" onclick="filterChangeLevels('3')">3. Докорінна реорганізація</button>
+            </div>
+          </div>
+
+          <div class="card-grid-4" style="grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); margin-bottom: var(--space-md);">
+            <div class="figure-card" style="border-top: 3px solid var(--positive);">
+              <span class="figure-card-label">Рівень 1 · Низький ризик</span>
+              <div class="figure-card-val">Помірні зміни</div>
+              <p class="figure-card-sub">Оновлення продуктової лінійки, вихід у суміжний регіон, оптимізація збуту без зміни місії та базової структури.</p>
+            </div>
+            <div class="figure-card" style="border-top: 3px solid var(--warning);">
+              <span class="figure-card-label">Рівень 2 · Високий ризик</span>
+              <div class="figure-card-val">Радикальні зміни</div>
+              <p class="figure-card-sub">Глибока внутрішня перебудова через злиття, поділ або цифрову реінжиніринг-трансформацію; зміна оргструктури та корекція культури.</p>
+            </div>
+            <div class="figure-card" style="border-top: 3px solid var(--error);">
+              <span class="figure-card-label">Рівень 3 · Максимальна складність</span>
+              <div class="figure-card-val">Докорінна реорганізація</div>
+              <p class="figure-card-sub">Вихід з однієї галузі та перехід в іншу, повна зміна номенклатури, технологій, ресурсів та переформулювання місії підприємства.</p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Рівень змін</th>
+                  <th>Що змінюється?</th>
+                  <th>Оргструктура і культура</th>
+                  <th>Труднощі реалізації</th>
+                  <th>Підприємницький приклад</th>
+                </tr>
+              </thead>
+              <tbody id="levels-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Критерії оцінювання доцільності впровадження стратегічних змін</h3>
+        <div class="card-grid-4">
+          <div class="figure-card">
+            <span class="index-num">01</span>
+            <div class="figure-card-val" style="margin-top: var(--space-xs);">Стратегічна необхідність</div>
+            <p class="figure-card-sub">Наявність «стратегічної прогалини» або загроз, які неможливо закрити поточною моделлю роботи.</p>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">02</span>
+            <div class="figure-card-val" style="margin-top: var(--space-xs);">Економічна вигода</div>
+            <p class="figure-card-sub">Очікуваний приріст вартості (NPV, приріст EVA) суттєво перевищує прямі та приховані витрати переходу.</p>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">03</span>
+            <div class="figure-card-val" style="margin-top: var(--space-xs);">Ресурсна спроможність</div>
+            <p class="figure-card-sub">Достатність ліквідності, часу, управлінських кадрів та ІТ-інфраструктури для завершення трансформації.</p>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">04</span>
+            <div class="figure-card-val" style="margin-top: var(--space-xs);">Готовність культури</div>
+            <p class="figure-card-sub">Здатність колективу прийняти нові правила та наявність лідерів, спроможних локалізувати опір.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- QUESTION 4                                                -->
+      <!-- ========================================================= -->
+      <section class="lecture-section reveal-section" id="q4">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="dossier-pill">ПИТАННЯ 04</span>
+            <span class="dossier-meta">ТАЙМІНГ: 65–90 ХВ · УПРАВЛІННЯ ЗМІНАМИ, ОПІР, СТИЛІ ЗА А. БУРЖУА</span>
+          </div>
+          <button type="button" class="btn btn-sm" id="mark-q4" onclick="toggleSectionComplete('q4')">Позначити як опрацьоване</button>
+        </div>
+
+        <h2 class="section-title">Практичні аспекти управління стратегічними змінами, подолання опору персоналу та роль агентів змін</h2>
+        <p class="section-deck">
+          Навіть економічно обґрунтовані зміни провалюються через поведінковий саботаж та помилки менеджменту: мистецтво управління полягає у виборі правильного стилю лідерства та роботі з агентами змін.
+        </p>
+
+        <h3 class="sub-heading">Шість етапів процесу управління стратегічними змінами (за Тарасенко С. І.)</h3>
+        <div class="card-grid-4" style="grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));">
+          <div class="figure-card">
+            <span class="figure-card-label">Крок 01</span>
+            <div class="figure-card-val" style="font-size: 1rem;">Діагностика</div>
+            <p class="figure-card-sub">Виявлення потреби в змінах на основі результатів контролю.</p>
+          </div>
+          <div class="figure-card">
+            <span class="figure-card-label">Крок 02</span>
+            <div class="figure-card-val" style="font-size: 1rem;">Бачення і цілі</div>
+            <p class="figure-card-sub">Формулювання образу майбутнього стану компанії.</p>
+          </div>
+          <div class="figure-card">
+            <span class="figure-card-label">Крок 03</span>
+            <div class="figure-card-val" style="font-size: 1rem;">План змін</div>
+            <p class="figure-card-sub">Визначення заходів, ресурсів, термінів і відповідальних осіб.</p>
+          </div>
+          <div class="figure-card">
+            <span class="figure-card-label">Крок 04</span>
+            <div class="figure-card-val" style="font-size: 1rem;">Комунікація</div>
+            <p class="figure-card-sub">Пояснення причин, вигод і залучення працівників.</p>
+          </div>
+          <div class="figure-card">
+            <span class="figure-card-label">Крок 05</span>
+            <div class="figure-card-val" style="font-size: 1rem;">Реалізація</div>
+            <p class="figure-card-sub">Впровадження організаційних, технологічних і кадрових рішень.</p>
+          </div>
+          <div class="figure-card">
+            <span class="figure-card-label">Крок 06</span>
+            <div class="figure-card-val" style="font-size: 1rem;">Закріплення</div>
+            <p class="figure-card-sub">Контроль результатів, корекція плану та фіксація в культурі.</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Психологічний опір персоналу та «антидот» до типових стереотипів</h3>
+        <div class="split-grid">
+          <div>
+            <p class="figure-card-sub" style="margin-bottom: var(--space-sm);">
+              Причини опору — страх втрати роботи, невизначеність, брак довіри до керівництва, дефіцит інформації та сила звички. Натисніть на типовий стереотип співробітника (за Тарасенко С. І.), щоб підібрати метод його подолання:
+            </p>
+            <div class="stereotype-list">
+              <button type="button" class="stereotype-btn active" id="st-btn-0" onclick="selectStereotype(0)">
+                <span>«Ми завжди працювали саме так»</span>
+                <span class="tag">Звичка</span>
+              </button>
+              <button type="button" class="stereotype-btn" id="st-btn-1" onclick="selectStereotype(1)">
+                <span>«Зміни лише ускладнять роботу»</span>
+                <span class="tag">Брак навичок</span>
+              </button>
+              <button type="button" class="stereotype-btn" id="st-btn-2" onclick="selectStereotype(2)">
+                <span>«Нововведення не дадуть результату»</span>
+                <span class="tag">Скептицизм</span>
+              </button>
+              <button type="button" class="stereotype-btn" id="st-btn-3" onclick="selectStereotype(3)">
+                <span>«Зміни загрожують моєму робочому місцю»</span>
+                <span class="tag">Страх</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="figure-card" id="stereotype-response-card">
+            <span class="figure-card-label" id="st-resp-label">МЕХАНІЗМ ПОДОЛАННЯ ОПОРУ</span>
+            <h4 style="font-size: 1.2rem; margin-bottom: var(--space-sm);" id="st-resp-title"></h4>
+            <p id="st-resp-reason"></p>
+            <div class="aside-box" style="margin-top: var(--space-md);">
+              <div class="aside-title">Дії менеджера</div>
+              <p id="st-resp-action"></p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Підходи до управління змінами за А. Буржуа / ADL (5 стилів лідерства)</h3>
+        <div class="diagram-panel">
+          <div class="split-grid" style="margin-bottom: var(--space-lg); align-items: center;">
+            <div>
+              <strong>Інтерактивний підбір стилю впровадження змін</strong>
+              <p class="figure-card-sub" style="margin-top: var(--space-xs);">
+                Задайте параметри ситуації на підприємстві, щоб визначити рекомендований підхід за класифікацією А. Буржуа (Ковальчук К. Ф., програма Смірнової К. В.):
+              </p>
+              <div class="card-grid-2" style="gap: var(--space-sm); margin-top: var(--space-sm);">
+                <div>
+                  <label class="input-label" for="style-urgency">Терміновість змін (криза)</label>
+                  <select id="style-urgency" onchange="recommendLeadershipStyle()" style="width: 100%;">
+                    <option value="high">Висока (загроза ліквідності / часу обмаль)</option>
+                    <option value="medium" selected>Помірна (планове оновлення позицій)</option>
+                    <option value="low">Низька (довгострокова еволюція)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="input-label" for="style-resistance">Очікуваний опір персоналу</label>
+                  <select id="style-resistance" onchange="recommendLeadershipStyle()" style="width: 100%;">
+                    <option value="low">Низький (команда відкрита)</option>
+                    <option value="medium" selected>Середній (є скепсис)</option>
+                    <option value="high">Високий (сильний саботаж / інерція)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="aside-box" id="style-rec-box">
+              <div class="aside-title">Рекомендований стиль за А. Буржуа</div>
+              <div style="font-family: var(--font-headline); font-size: 1.35rem; font-weight: 700; color: var(--secondary);" id="style-rec-name">Партнерський (співробітництво)</div>
+              <p class="figure-card-sub" style="margin-top: var(--space-xs);" id="style-rec-why"></p>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Підхід / стиль</th>
+                  <th>Суть ролі керівника</th>
+                  <th>Коли застосовується</th>
+                  <th>Переваги</th>
+                  <th>Обмеження і ризики</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Командирський</strong><br><span class="tag tag-err">Авторитарний</span></td>
+                  <td>Директивно визначає курс і вимагає беззаперечного виконання.</td>
+                  <td>Гостра криза, дефіцит часу, загроза банкрутства.</td>
+                  <td>Максимальна швидкість ухвалення рішень і запуск змін.</td>
+                  <td>Сильний прихований опір, відтік кадрів, низька залученість.</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Контролерський</strong><br><span class="tag">Контролюючий</span></td>
+                  <td>Спирається на чіткі KPI, жорсткі процедури, бюджетний контроль і санкції.</td>
+                  <td>Стабільні або помірно динамічні ринки, стандартизовані мережі.</td>
+                  <td>Висока прозорість виконання і дисципліна ресурсів.</td>
+                  <td>Бюрократизація, придушення ініціативи знизу.</td>
+                </tr>
+                <tr>
+                  <td><strong>3. Партнерський</strong><br><span class="tag tag-teal">Співробітництво</span></td>
+                  <td>Залучає ключових керівників і персонал до спільного проєктування змін.</td>
+                  <td>Помірна терміновість, висока роль експертних знань працівників.</td>
+                  <td>Зниження опору, якісні рішення завдяки досвіду виконавців.</td>
+                  <td>Повільніший старт, необхідність узгодження інтересів.</td>
+                </tr>
+                <tr>
+                  <td><strong>4. Культурологічний</strong><br><span class="tag tag-pos">Оргкультура</span></td>
+                  <td>Трансформує систему цінностей, норм і поведінкових зразків у компанії.</td>
+                  <td>Глибока довгострокова трансформація бізнес-моделі.</td>
+                  <td>Найстійкіший ефект: персонал сам підтримує зміни.</td>
+                  <td>Потребує найбільше часу та послідовності топменеджменту.</td>
+                </tr>
+                <tr>
+                  <td><strong>5. Чемпіонський</strong><br><span class="tag">Підприємницький</span></td>
+                  <td>Делегує повноваження проактивним лідерам («чемпіонам змін») у підрозділах.</td>
+                  <td>Інноваційні проєкти, пошук нових ніш, запуск стартапів усередині компанії.</td>
+                  <td>Швидке тестування гіпотез і висока мотивація команд.</td>
+                  <td>Ризик розбалансування без координації з боку куратора.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Куратори (спонсори), агенти змін та типові помилки впровадження</h3>
+        <div class="card-grid-2">
+          <div class="figure-card">
+            <span class="figure-card-label">Ролі в команді трансформації</span>
+            <div class="figure-card-val">Куратор змін vs Агент змін</div>
+            <p class="figure-card-sub" style="margin-top: var(--space-sm);">
+              <strong>Куратор (спонсор) змін</strong> — представник вищого керівництва, який надає проєкту змін легітимність, бюджети, кадрові повноваження та знімає міжфункціональні бар’єри.
+            </p>
+            <p class="figure-card-sub" style="margin-top: var(--space-sm);">
+              <strong>Агент змін</strong> — менеджер, внутрішній фасилітатор або зовнішній консультант, який безпосередньо організовує перехід у підрозділах. Характерні <em>ментальні моделі</em> агента змін: системне бачення, орієнтація на навчання, емпатія й відкрита комунікація, толерантність до невизначеності, готовність кидати виклик статус-кво.
+            </p>
+          </div>
+          <div class="figure-card">
+            <span class="figure-card-label">Уроки практики (за Ковальчуком К. Ф.)</span>
+            <div class="figure-card-val">5 типових помилок впровадження змін</div>
+            <ul style="margin: var(--space-sm) 0 0 1.2rem; padding: 0; font-size: 0.925rem; color: var(--on-surface-variant);">
+              <li><strong>Консерватизм щодо застарілих проєктів</strong> — нерішучість відмовитися від збиткових напрямків (головна психологічна перешкода).</li>
+              <li><strong>Недооцінка часу й ресурсів</strong> — процес трансформації майже завжди триває довше, ніж закладено в плані.</li>
+              <li><strong>Погана міжфункціональна координація</strong> — підрозділи діють розрізнено.</li>
+              <li><strong>Відволікання на поточну рутину</strong> — операційні завдання витісняють стратегічні пріоритети.</li>
+              <li><strong>Непідготовленість виконавців</strong> — брак навчання та слабка підтримка з боку вищого керівництва.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- UKRAINIAN CASES & SEMINAR PRACTICE                        -->
+      <!-- ========================================================= -->
+      <section class="lecture-section reveal-section" id="cases">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="dossier-pill">ПРАКТИКУМ</span>
+            <span class="dossier-meta">КЕЙСИ УКРАЇНСЬКИХ КОМПАНІЙ ТА СИТУАЦІЙНІ ЗАДАЧІ</span>
+          </div>
+        </div>
+
+        <h2 class="section-title">Стратегічний контроль і зміни на практиці: досвід українського бізнесу</h2>
+        <p class="section-deck">
+          Розгляд реальних трансформаційних процесів вітчизняних компаній крізь призму моделей лекції та задачі для самостійного обговорення.
+        </p>
+
+        <div class="cases-selector" role="tablist" aria-label="Вибір української компанії">
+          <button type="button" class="case-tab active" id="case-tab-np" onclick="selectCompanyCase('np')">
+            <span class="case-company">Нова пошта</span>
+            <span class="case-sector">Логістика · Масштабування</span>
+          </button>
+          <button type="button" class="case-tab" id="case-tab-rozetka" onclick="selectCompanyCase('rozetka')">
+            <span class="case-company">Rozetka</span>
+            <span class="case-sector">E-commerce · Екосистема</span>
+          </button>
+          <button type="button" class="case-tab" id="case-tab-kyivstar" onclick="selectCompanyCase('kyivstar')">
+            <span class="case-company">Київстар</span>
+            <span class="case-sector">Телеком · Digital-сервіси</span>
+          </button>
+          <button type="button" class="case-tab" id="case-tab-metinvest" onclick="selectCompanyCase('metinvest')">
+            <span class="case-company">Метінвест</span>
+            <span class="case-sector">Промисловість · Реорганізація</span>
+          </button>
+        </div>
+
+        <div class="figure-card" id="case-detail-panel">
+          <!-- Populated by JS -->
+        </div>
+
+        <h3 class="sub-heading">Ситуаційні задачі для студентів (розбір до семінару)</h3>
+        <details class="seminar-case">
+          <summary>Ситуація 1. Крафтове виробництво харчових продуктів: «Падіння прибутку на тлі зростання продажів»</summary>
+          <p>
+            Підприємство запустило нову лінію здорових снеків. За підсумками півріччя план обсягу продажів виконано на 115%, але чистий прибуток виявився на 30% нижчим за плановий, а частка повернень від торговельних мереж зросла вдвічі. Керівник комерційного відділу вважає стратегію успішною, спираючись на виторг.
+          </p>
+          <p>
+            <strong>Орієнтир для розв’язання:</strong> Продемонструйте різницю між <em>результативністю</em> (план продажів 115%) та <em>ефективністю</em> (збитки через брак і повернення). Використайте матрицю <strong>BSC</strong> (провал у перспективі «Внутрішні бізнес-процеси» та «Клієнти» знищив фінансовий ефект) і <strong>Етап 4–5 контролю</strong> (необхідне оперативне коригування контролю якості, а якщо проблема в технології — корекція бізнес-стратегії).
+          </p>
+        </details>
+
+        <details class="seminar-case">
+          <summary>Ситуація 2. Мережа регіональних аптек: «Саботаж нової CRM та автоматизації замовлень»</summary>
+          <p>
+            Власник мережі з 25 аптек вирішив запровадити централізовану систему прогнозування попиту й оновлену CRM. Завідувачі аптек, які роками замовляли ліки вручну, ігнорують систему, ведуть облік у старих таблицях і заявляють, що «алгоритми лише гальмують роботу».
+          </p>
+          <p>
+            <strong>Орієнтир для розв’язання:</strong> Це класичний опір змінам на рівні <strong>помірних/радикальних змін</strong>, спричинений звичкою та страхом втрати контролю. Застосуйте комбінацію <strong>Партнерського</strong> та <strong>Чемпіонського стилів за А. Буржуа</strong>: оберіть 2–3 лояльних завідувачів як <em>агентів змін</em>, запустіть пілот в одній групі аптек («демонстрація швидких перемог»), проведіть навчання та прив’яжіть преміальний KPI до роботи в новій системі.
+          </p>
+        </details>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- INTERACTIVE SELF-CHECK (FLASHCARDS + QUIZ + QUESTIONS)    -->
+      <!-- ========================================================= -->
+      <section class="lecture-section reveal-section" id="quiz">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="dossier-pill">САМОКОНТРОЛЬ</span>
+            <span class="dossier-meta">ЗАКРІПЛЕННЯ ЗНАНЬ БАКАЛАВРІВ · ФЛЕШ-КАРТКИ ТА ТЕСТ</span>
+          </div>
+          <button type="button" class="btn btn-sm" id="reset-progress-btn" onclick="resetAllProgress(this)">Скинути прогрес</button>
+        </div>
+
+        <h2 class="section-title">Перевірка знань за темою 2.5</h2>
+        <p class="section-deck">
+          Повторіть термінологічний апарат за допомогою карток і перевірте засвоєння матеріалу на 8 тестових завданнях з миттєвим коментарем викладача.
+        </p>
+
+        <div class="split-grid">
+          <!-- Flashcards -->
+          <div class="diagram-panel" style="margin-top: 0;">
+            <div class="diagram-header">
+              <div>
+                <strong>Флеш-картки термінів (<span id="fc-counter">1 / 8</span>)</strong>
+                <div class="figure-card-sub">Засвоєно: <span id="fc-mastered-count">0</span> з 8</div>
+              </div>
+              <span class="tag tag-teal" id="fc-status-badge">ТЕРМІН</span>
+            </div>
+
+            <div class="flashcard-stage">
+              <div class="flashcard" id="flashcard-box" tabindex="0" role="button" aria-label="Натисніть, щоб перевернути картку" onclick="flipFlashcard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipFlashcard();}">
+                <div class="figure-card-label" id="fc-side-label">ПОНЯТТЯ (НАТИСНІТЬ ДЛЯ ВІДПОВІДІ)</div>
+                <div class="flashcard-term" id="fc-content">Стратегічний контроль</div>
+                <div class="figure-card-sub" id="fc-hint">Спробуйте сформулювати визначення самостійно, перш ніж перевернути картку.</div>
+              </div>
+            </div>
+
+            <div class="btn-group" style="justify-content: space-between;">
+              <div class="btn-group">
+                <button type="button" class="btn btn-sm" onclick="prevFlashcard()">← Назад</button>
+                <button type="button" class="btn btn-sm" onclick="nextFlashcard()">Далі →</button>
+              </div>
+              <button type="button" class="btn btn-sm btn-primary" id="fc-mark-btn" onclick="toggleFlashcardMastered()">Позначити «Знаю»</button>
+            </div>
+          </div>
+
+          <!-- Quiz -->
+          <div class="diagram-panel" style="margin-top: 0;">
+            <div class="diagram-header">
+              <div>
+                <strong>Підсумковий тест (<span id="quiz-q-num">Питання 1 з 8</span>)</strong>
+                <div class="figure-card-sub">Результат: <span id="quiz-score-readout">0</span> / 8 правильних</div>
+              </div>
+              <span class="tag" id="quiz-grade-badge">ОЦІНКА: —</span>
+            </div>
+
+            <div id="quiz-body">
+              <h4 style="font-size: 1.125rem; margin-bottom: var(--space-md);" id="quiz-question-text"></h4>
+              <div id="quiz-options-wrap"></div>
+              <div id="quiz-feedback-box" style="display: none;"></div>
+            </div>
+
+            <div class="btn-group" style="margin-top: var(--space-md); justify-content: space-between;">
+              <button type="button" class="btn btn-sm" onclick="prevQuizQuestion()" id="quiz-prev-btn">← Попереднє</button>
+              <button type="button" class="btn btn-sm btn-primary" onclick="nextQuizQuestion()" id="quiz-next-btn">Наступне питання →</button>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Контрольні запитання для самопідготовки (за програмою курсу)</h3>
+        <div class="aside-box">
+          <ol style="margin: 0 0 0 1.25rem; padding: 0; display: grid; gap: var(--space-xs);">
+            <li>У чому полягає сутність стратегічного контролю як механізму зворотного зв’язку та чим він відрізняється від оперативного контролінгу?</li>
+            <li>Охарактеризуйте чотири елементи системи та п’ять етапів проведення стратегічного контролю.</li>
+            <li>Поясніть різницю між результативністю та ефективністю стратегії. Які 5 критеріїв використовують для оцінювання обраної стратегії?</li>
+            <li>Розкрийте логіку причинно-наслідкових зв’язків у Збалансованій системі показників (BSC), матриці KPI та концепції EVA.</li>
+            <li>За якими ознаками класифікують стратегічні зміни? Порівняйте помірні, радикальні зміни та докорінну реорганізацію.</li>
+            <li>Назвіть типові причини опору персоналу стратегічним перетворенням та способи їх подолання.</li>
+            <li>Які підходи до впровадження змін виокремлює А. Буржуа та в чому полягає роль кураторів і агентів змін?</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- LITERATURE                                                -->
+      <!-- ========================================================= -->
+      <section class="lecture-section reveal-section" id="literature">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="dossier-pill">ДЖЕРЕЛА</span>
+            <span class="dossier-meta">СПИСОК РЕКОМЕНДОВАНОЇ ЛІТЕРАТУРИ ДО ТЕМИ 2.5</span>
+          </div>
+        </div>
+        <h2 class="section-title">Рекомендована література</h2>
+        <ul class="lit-list">
+          <li class="lit-item">
+            <span class="index-num">01</span>
+            <span><strong>Тарасенко С. І.</strong> Стратегічне управління : конспект лекцій. 2026. (Розділи щодо стратегічного контролю, оцінювання ефективності стратегій та управління стратегічними змінами).</span>
+          </li>
+          <li class="lit-item">
+            <span class="index-num">02</span>
+            <span><strong>Ковальчук К. Ф. та ін.</strong> Стратегічне управління : навчальний посібник. 2018. (Глава 10: Мета та завдання стратегічного контролю, суть стратегічних змін, рівні змін та підходи А. Буржуа).</span>
+          </li>
+          <li class="lit-item">
+            <span class="index-num">03</span>
+            <span><strong>Смірнова К. В.</strong> Стратегічний менеджмент : методичні вказівки. 2017. (План практичного заняття «Стратегічні перетворення на підприємстві», матриця KPI, агенти змін).</span>
+          </li>
+          <li class="lit-item">
+            <span class="index-num">04</span>
+            <span><strong>Буднік М. М., Невертій Г. С., Курилова Н. М.</strong> Стратегічне управління : навч. посіб. Київ : Кондор, 2023. 292 с.</span>
+          </li>
+          <li class="lit-item">
+            <span class="index-num">05</span>
+            <span><strong>Ігнатьєва І. А.</strong> Стратегічний менеджмент : підручник. Київ : Вид-во «Каравела», 2008.</span>
+          </li>
+          <li class="lit-item">
+            <span class="index-num">06</span>
+            <span><strong>Вороніна А. В., Берьозкіна А. Ю.</strong> Стратегічне управління : навч. посіб. Кам’янське : ДДТУ, 2017. 417 с.</span>
+          </li>
+          <li class="lit-item">
+            <span class="index-num">07</span>
+            <span><strong>Василенко В. О., Ткаченко Т. І.</strong> Стратегічне управління підприємством : навч. посіб. 2-ге вид., випр. та доп. Київ : ЦНЛ, 2004. 400 с.</span>
+          </li>
+          <li class="lit-item">
+            <span class="index-num">08</span>
+            <span><strong>Довгань Л. Є., Каракай Ю. В., Артеменко Л. П.</strong> Стратегічне управління : навч. посіб. Київ : Центр учбової літератури, 2009. 440 с.</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ======================================================================
+       DATA DEFINITIONS (Using template literals for safe Ukrainian typography)
+       ====================================================================== */
+
+    const controlComparisonData = {
+      general: [
+        {
+          crit: `Часовий горизонт`,
+          strat: `Довгостроковий (від 1–3 до 5+ років), орієнтація на майбутню конкурентоспроможність.`,
+          oper: `Короткостроковий (день, місяць, квартал, рік), фіксація поточних підсумків.`
+        },
+        {
+          crit: `Головний фокус`,
+          strat: `Чи веде реалізована стратегія до стратегічних цілей у мінливому зовнішньому середовищі?`,
+          oper: `Чи виконуються поточні бюджети, норми витрат, виробничі графіки та плани продажів?`
+        },
+        {
+          crit: `Джерела інформації`,
+          strat: `Ринкові тренди, «слабкі сигнали» макросередовища, дані про конкурентів, задоволеність клієнтів, BSC.`,
+          oper: `Бухгалтерський і управлінський облік, складські звіти, витрати на одиницю продукції, каса.`
+        },
+        {
+          crit: `Характер стандартів`,
+          strat: `Частка ринку, EVA, індекс лояльності NPS, швидкість інновацій, рівень стратегічного потенціалу.`,
+          oper: `Собівартість, денний виторг, норма браку, продуктивність зміни, дебіторська заборгованість.`
+        },
+        {
+          crit: `Наслідок виявленого відхилення`,
+          strat: `Перегляд стратегічних альтернатив, запуск організаційних змін, реінжиніринг бізнес-моделі.`,
+          oper: `Оперативне регулювання процесів, корекція графіків, преміювання або дисциплінарні заходи.`
+        }
+      ],
+      retail: [
+        {
+          crit: `Часовий горизонт`,
+          strat: `3-річний план переходу мережі до омніканальної моделі (онлайн + офлайн).`,
+          oper: `Щотижневий контроль товарообігу та залишків у конкретному магазині.`
+        },
+        {
+          crit: `Головний фокус`,
+          strat: `Чи зростає частка онлайн-замовлень у загальному портфелі швидше, ніж у ключових конкурентів?`,
+          oper: `Чи дотримано планової маржі та відсутності списань швидкопсувних товарів цього тижня?`
+        },
+        {
+          crit: `Джерела інформації`,
+          strat: `Дослідження поведінки покупців, частка ринку, моніторинг маркетплейсів.`,
+          oper: `Касові чеки (POS-термінали), інвентаризація, табель продавців.`
+        },
+        {
+          crit: `Характер стандартів`,
+          strat: `Частка повторних покупок у додатку ≥ 45%, вартість залучення клієнта (CAC) vs LTV.`,
+          oper: `Середній чек за зміну, швидкість обслуговування на касі, нестачі ≤ 0.3%.`
+        },
+        {
+          crit: `Наслідок виявленого відхилення`,
+          strat: `Зміна формату торгових точок (перехід на пункти видачі) або коригування асортиментної стратегії.`,
+          oper: `Додатковий промо-цінник на вихідні або переведення касира на іншу зміну.`
+        }
+      ],
+      it: [
+        {
+          crit: `Часовий горизонт`,
+          strat: `Перехід сервісної ІТ-компанії на продуктову модель (SaaS) протягом 2–4 років.`,
+          oper: `Контроль виконання двотижневого спринту та завантаженості розробників.`
+        },
+        {
+          crit: `Головний фокус`,
+          strat: `Чи забезпечує новий SaaS-продукт стабільне зростання повторюваного доходу (ARR) на ринку ЄС?`,
+          oper: `Чи закрито заплановану кількість тікетів та чи не перевищено бюджет годин за контрактом?`
+        },
+        {
+          crit: `Джерела інформації`,
+          strat: `Аналітика утримання клієнтів (Churn rate), технологічні тренди (ШІ), зворотний зв’язок ринку.`,
+          oper: `Трекери завдань (Jira), таймшити команди, звіти про помилки в коді.`
+        },
+        {
+          crit: `Характер стандартів`,
+          strat: `Регулярний дохід ARR, рівень утримання клієнтів (NRR), технологічна відмінність продукту.`,
+          oper: `Утилізація робочого часу (80%), швидкість виправлення багів (SLA).`
+        },
+        {
+          crit: `Наслідок виявленого відхилення`,
+          strat: `Зміна сегмента клієнтів (pivot), перерозподіл інвестицій з аутсорсингу в R&D.`,
+          oper: `Перерозподіл завдань усередині команди, додаткове рев’ю коду.`
+        }
+      ]
+    };
+
+    const algoExplanations = {
+      all: `<strong>Повний цикл контролю (Етапи 1–5):</strong> Після встановлення вимірних стандартів (Етап 1) і збору достовірної ринкової та внутрішньої інформації (Етап 2) здійснюється порівняння факту з планом (Етап 3). На Етапі 4 визначається причина розриву, що веде до одного з трьох управлінських рішень на Етапі 5.`,
+      ok: `<strong>Сценарій А (Норма):</strong> Фактичні показники відповідають контрольним нормативам або відхилення незначні й перебувають у межах допустимого коридору. Компанія продовжує реалізацію обраної стратегії, підтримуючи мотивацію персоналу та плановий моніторинг.`,
+      op: `<strong>Сценарій Б (Локальний збій виконання):</strong> Стратегія залишається адекватною ринку, але виявлено відхилення через внутрішню недисциплінованість, затримки постачання чи брак кваліфікації. Застосовується оперативне коригування дій і перерозподіл ресурсів без зміни самої стратегії.`,
+      strat: `<strong>Сценарій В (Стратегічний розрив):</strong> Відхилення спричинені фундаментальними зрушеннями у зовнішньому середовищі (поява технологій-замінників, криза, нові регуляції) або помилковими початковими припущеннями. Керівництво ініціює перегляд стандартів, стратегічних цілей і запускає програму стратегічних змін.`
+    };
+
+    const bscDetails = {
+      finance: {
+        tag: `ПЕРСПЕКТИВА 01 / 04 · РЕЗУЛЬТУЮЧА`,
+        title: `Фінансова перспектива`,
+        desc: `Відображає кінцеві економічні очікування власників і кредиторів. Відповідає на запитання: «Яким підприємство має виглядати в очах акціонерів, щоб стратегія вважалася успішною?». Фінансові цілі інтегрують результати трьох інших перспектив.`,
+        kpis: [
+          `Економічна додана вартість (EVA) та рентабельність інвестованого капіталу (ROIC)`,
+          `Темп зростання чистого виторгу та операційного грошового потоку`,
+          `Операційна маржа (EBITDA margin) та зниження питомих витрат`
+        ]
+      },
+      clients: {
+        tag: `ПЕРСПЕКТИВА 02 / 04 · РИНКОВА ЦІННІСТЬ`,
+        title: `Клієнтська перспектива`,
+        desc: `Визначає цільові сегменти ринку та ціннісну пропозицію, яка формує лояльність. Якщо клієнти незадоволені якістю або сервісом, фінансові показники неминуче погіршаться в майбутніх періодах.`,
+        kpis: [
+          `Частка цільового ринку та темп залучення нових клієнтів`,
+          `Індекс лояльності споживачів (NPS) і рівень утримання клієнтів (Retention rate)`,
+          `Частка повторних покупок та своєчасність виконання замовлень (OTIF)`
+        ]
+      },
+      process: {
+        tag: `ПЕРСПЕКТИВА 03 / 04 · ОПЕРАЦІЙНА ДОСКОНАЛІСТЬ`,
+        title: `Перспектива внутрішніх бізнес-процесів`,
+        desc: `Фокусується на критичних процесах (виробничих, логістичних, інноваційних, сервісних), які безпосередньо створюють цінність для клієнтів та знижують собівартість.`,
+        kpis: [
+          `Тривалість операційного циклу (від замовлення до відвантаження)`,
+          `Рівень дефектності продукції та частка своєчасних поставок`,
+          `Частка нових продуктів (інновацій) у загальному обсязі продажів`
+        ]
+      },
+      learning: {
+        tag: `ПЕРСПЕКТИВА 04 / 04 · ФУНДАМЕНТ ЗМІН`,
+        title: `Перспектива навчання та розвитку персоналу`,
+        desc: `Оцінює нематеріальні активи підприємства: компетенції працівників, ІТ-інфраструктуру та корпоративну культуру. Саме ця перспектива визначає здатність компанії впроваджувати стратегічні зміни.`,
+        kpis: [
+          `Частка працівників ключових професій, що пройшли перекваліфікацію`,
+          `Плинність ключових кадрів та індекс залученості персоналу (eNPS)`,
+          `Рівень цифровізації робочих місць та кількість реалізованих ініціатив покращення`
+        ]
+      }
+    };
+
+    const kpiRows = [
+      { id: 0, name: `Рентабельність продажів (ROS), %`, bsc: `Фінанси`, weight: 30, plan: 15, fact: 14.5 },
+      { id: 1, name: `Індекс лояльності клієнтів (NPS), бали`, bsc: `Клієнти`, weight: 25, plan: 60, fact: 64 },
+      { id: 2, name: `Своєчасність доставки замовлень, %`, bsc: `Процеси`, weight: 25, plan: 95, fact: 92 },
+      { id: 3, name: `Годин навчання на 1 працівника, год`, bsc: `Розвиток`, weight: 20, plan: 24, fact: 26 }
+    ];
+
+    const changeLevelsData = [
+      {
+        level: `1`,
+        name: `Помірні зміни`,
+        what: `Окремі елементи маркетингу, асортименту, оновлення обладнання без зміни місії.`,
+        org: `Оргструктура стабільна; локальне оновлення регламентів і систем мотивації.`,
+        diff: `Низькі або помірні труднощі; найчастіший тип змін на практиці.`,
+        ex: `Запуск сезонного формату пакування або оновлення сайту компанії.`
+      },
+      {
+        level: `2`,
+        name: `Радикальні зміни`,
+        what: `Глибокі структурні перетворення всередині підприємства: злиття, поділ, зміна бізнес-моделі.`,
+        org: `Істотна перебудова оргструктури, поява нових підрозділів, корекція корпоративної культури.`,
+        diff: `Високі: опір керівників підрозділів, конфлікт субкультур, ризик втрати темпу.`,
+        ex: `Перехід з оптової дистрибуції на власну роздрібну мережу та e-commerce.`
+      },
+      {
+        level: `3`,
+        name: `Докорінна реорганізація`,
+        what: `Вихід підприємства з однієї галузі та перехід в іншу; повна зміна номенклатури, технологій і ресурсів.`,
+        org: `Зміна місії підприємства, тотальний реінжиніринг бізнес-процесів та управлінської команди.`,
+        diff: `Максимальні труднощі реалізації, високий ризик провалу без жорсткого контролю та кураторства.`,
+        ex: `Трансформація традиційного поліграфічного підприємства у IT-розробника цифрових освітніх платформ.`
+      }
+    ];
+
+    const stereotypesData = [
+      {
+        title: `«Ми завжди працювали саме так»`,
+        reason: `Причина опору — психологічна сила звички та комфорт від передбачуваності рутинних процедур. Працівники не бачать переконливого зв’язку між новими вимогами й виживанням компанії.`,
+        action: `Застосуйте метод <strong>інформування та роз’яснення</strong> (відверто покажіть ринкові факти та ризики бездіяльності) і створіть умови для <strong>культури безперервного вдосконалення</strong>.`
+      },
+      {
+        title: `«Зміни лише ускладнять роботу»`,
+        reason: `Причина опору — дефіцит компетенцій і страх видатися некомпетентним при роботі з новими інструментами чи ІТ-системами.`,
+        action: `Забезпечте <strong>навчання та розвиток персоналу</strong> до моменту повного запуску змін, призначте внутрішніх наставників (агентів змін) та спростіть перехідний період.`
+      },
+      {
+        title: `«Нововведення не дадуть результату»`,
+        reason: `Причина опору — низька довіра до керівництва через попередні незавершені ініціативи та скепсис щодо реалістичності плану.`,
+        action: `Використайте стратегію <strong>демонстрації швидких позитивних результатів</strong> (пілотний проєкт у одному підрозділі з прозорими KPI) та <strong>залучення лідерів думок колективу</strong> до розроблення плану.`
+      },
+      {
+        title: `«Зміни загрожують моєму робочому місцю»`,
+        reason: `Причина опору — базовий страх втрати доходу, статусу, впливу або робочого місця внаслідок оптимізації чи автоматизації.`,
+        action: `Чітко прокомунікуйте соціальні гарантії та траєкторії перекваліфікації всередині підприємства, застосуйте <strong>стимулювання ініціативності</strong> та переговори щодо нових ролей.`
+      }
+    ];
+
+    const companyCasesData = {
+      np: {
+        name: `Нова пошта (група компаній NOVA)`,
+        sector: `Логістика та експрес-доставка`,
+        driver: `Необхідність переходу від національного перевізника до міжнародної технологічної екосистеми в умовах воєнних викликів та зростання попиту на швидкість e-commerce.`,
+        level: `Радикальні зміни (вихід на нові європейські ринки, диверсифікація в фінтех NovaPay та власну авіацію Supernova, автоматизація сортувальних терміналів).`,
+        control: `Жорстка матриця операційно-стратегічних KPI: швидкість доставки (SLA у годинах), пропускна спроможність терміналів, частка безбар’єрних відділень та міжнародних відправлень, фінансова стійкість підрозділів.`,
+        leadership: `Поєднання Контролерського стилю (чіткі стандарти сервісу й термінів доставки) із Чемпіонським підходом (запуск інноваційних терміналів, поштоматів і нових бізнес-напрямків через автономні проєктні команди).`
+      },
+      rozetka: {
+        name: `Rozetka`,
+        sector: `Електронна комерція та маркетплейс`,
+        driver: `Трансформація класичного інтернет-магазину в найбільшу відкриту маркетплейс-платформу та омніканальну мережу точок видачі по всій Україні.`,
+        level: `Радикальні зміни (зміна бізнес-моделі з прямого рітейлера на платформу для тисяч сторонніх продавців і розвиток офлайн-франшизи).`,
+        control: `Показники BSC з акцентом на клієнтську перспективу (рейтинг продавців, частка повторних покупок, швидкість видачі у точках) і внутрішні процеси (оборотність складів, автоматизація обробки замовлень).`,
+        leadership: `Партнерський та Чемпіонський стилі: співпраця з малим бізнесом, делегування розвитку категорій менеджерам, швидке експериментування з форматами магазинів та відновлення точок на деокупованих територіях.`
+      },
+      kyivstar: {
+        name: `Київстар`,
+        sector: `Телекомунікації та цифрові сервіси`,
+        driver: `Вичерпання зростання лише за рахунок класичного голосового зв’язку, перехід у статус digital-оператора (хмарні сервіси, Big Data, медична платформа Helsi) та забезпечення енергонезалежності мережі під час атак.`,
+        level: `Комплексні та радикальні трансформації (поєднання антикризової модернізації інфраструктури з диверсифікацією в цифрову екосистему).`,
+        control: `Безперервний моніторинг доступності мережі (uptime), ARPU (середній дохід на абонента), кількість активних користувачів цифрових сервісів (MyKyivstar, ТБ, Helsi), контроль витрат на енергорезервування.`,
+        leadership: `У кризових ситуаціях (відновлення мережі, реагування на кібератаки) — Командирський та Контролерський підхід; у розвитку цифрових продуктів — Культурологічний (agile-команди) та Партнерський стилі.`
+      },
+      metinvest: {
+        name: `Метінвест`,
+        sector: `Гірничо-металургійний комплекс`,
+        driver: `Втрата частини виробничих активів, блокада портів, потреба в глибокій перебудові логістичних ланцюжків на ринок ЄС та переході до «зеленої» металургії (декарбонізація).`,
+        level: `Докорінна та радикальна реорганізація (переорієнтація збуту, зміна продуктового портфеля на високомаржинальну продукцію, реструктуризація операційних процесів, інтеграція з італійськими та східноєвропейськими майданчиками).`,
+        control: `Контроль операційної ефективності (собівартість тонни сталі/руди, енергоємність), фінансовий контролінг боргового навантаження та ліквідності, показники безпеки праці (LTIFR) та ESG-стандарти.`,
+        leadership: `Контролерський і Культурологічний стилі: висока операційна дисципліна (програми ощадливого виробництва, безперервних покращень), поєднана із системною роботою з адаптації та навчання персоналу на підприємствах.`
+      }
+    };
+
+    const flashcardsData = [
+      {
+        term: `Стратегічний контроль`,
+        def: `Система спостереження, оцінювання та коригування процесу реалізації стратегії підприємства з метою забезпечення досягнення стратегічних цілей в умовах змін зовнішнього та внутрішнього середовища.`
+      },
+      {
+        term: `Збалансована система показників (BSC)`,
+        def: `Інструмент оцінювання стратегії через чотири взаємопов’язані перспективи: фінанси, клієнти, внутрішні бізнес-процеси, навчання та розвиток персоналу.`
+      },
+      {
+        term: `Економічна додана вартість (EVA)`,
+        def: `Показник реального економічного прибутку компанії, що перевищує вартість усього залученого капіталу: EVA = NOPAT − (IC × WACC).`
+      },
+      {
+        term: `5 критеріїв оцінювання стратегії`,
+        def: `Послідовність, узгодженість із середовищем, здійсненність (ресурсна), конкурентна перевага та прийнятність ризику (за Тарасенко С. І.).`
+      },
+      {
+        term: `Докорінна реорганізація`,
+        def: `Найвищий рівень стратегічних змін (за Ковальчуком К. Ф.), коли підприємство виходить з однієї галузі й переходить в іншу, змінюючи номенклатуру, технології та місію.`
+      },
+      {
+        term: `Опір змінам`,
+        def: `Соціально-психологічна реакція персоналу, спрямована на збереження звичних методів роботи, що проявляється у відстрочках, зниженні ініціативи або саботажі.`
+      },
+      {
+        term: `Підходи А. Буржуа до управління змінами`,
+        def: `П’ять стилів реалізації перетворень: командирський (авторитарний), контролерський, партнерський (співробітництво), культурологічний та чемпіонський.`
+      },
+      {
+        term: `Агент змін`,
+        def: `Фахівець або керівник, який безпосередньо організовує та фасилітує перехід підрозділів у новий стан, долаючи бар’єри комунікації та формуючи довіру до реформ.`
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        q: `У чому полягає головне призначення стратегічного контролю на відміну від оперативного?`,
+        options: [
+          `Перевірити правильність оформлення касових документів за звітний день`,
+          `Забезпечити зворотний зв’язок щодо відповідності поточної траєкторії підприємства його довгостроковим цілям у мінливому середовищі`,
+          `Замінити функцію бухгалтерського обліку на виробництві`,
+          `Зафіксувати порушення трудової дисципліни працівниками`
+        ],
+        correct: 1,
+        explain: `Стратегічний контроль сфокусований на довгостроковій перспективі: він з’ясовує, чи веде обраний курс до стратегічних цілей, та вчасно сигналізує про потребу в коригуванні.`
+      },
+      {
+        q: `Які 4 основні елементи входять до системи стратегічного контролю за Ковальчуком К. Ф.?`,
+        options: [
+          `План, наказ, премія, штраф`,
+          `Місія, реклама, ціна, збут`,
+          `Система показників, система вимірювання і відстеження, порівняння реального стану з бажаним, оцінка результатів і рішення щодо коригування`,
+          `PEST-аналіз, SWOT-аналіз, матриця BCG, 5 сил Портера`
+        ],
+        correct: 2,
+        explain: `Ці чотири елементи утворюють замкнений контур зворотного зв’язку — від вибору релевантних індикаторів до ухвалення рішень щодо коригування.`
+      },
+      {
+        q: `Який із наведених критеріїв НЕ входить до п’ятірки критеріїв оцінювання стратегії (Тарасенко С. І.)?`,
+        options: [
+          `Послідовність та узгодженість із середовищем`,
+          `Здійсненність (ресурсна забезпеченість)`,
+          `Прийнятність закладеного ризику`,
+          `Кількість сторінок у документі стратегічного плану`
+        ],
+        correct: 3,
+        explain: `Стратегії оцінюють за п’ятьма змістовними критеріями: послідовність, узгодженість, здійсненність, конкурентна перевага та прийнятність.`
+      },
+      {
+        q: `Яка перспектива в Збалансованій системі показників (BSC) є фундаментом, що забезпечує здатність компанії до інновацій та змін?`,
+        options: [
+          `Фінансова перспектива`,
+          `Навчання та розвиток персоналу`,
+          `Клієнтська перспектива`,
+          `Податкова звітність`
+        ],
+        correct: 1,
+        explain: `У причинно-наслідковому ланцюжку BSC інвестиції в компетенції персоналу, технології та культуру («Навчання та розвиток») покращують внутрішні процеси, далі — цінність для клієнтів, і зрештою — фінансові результати.`
+      },
+      {
+        q: `Що означає від’ємне значення EVA (EVA < 0) при додатному бухгалтерському чистому прибутку підприємства?`,
+        options: [
+          `Підприємство не сплачує податки державі`,
+          `Операційний прибуток після податків (NOPAT) менший за вартість залученого капіталу — компанія руйнує вартість для власників`,
+          `Підприємство має надлишок вільних грошових коштів`,
+          `Стратегія є абсолютно ефективною`
+        ],
+        correct: 1,
+        explain: `EVA враховує альтернативну вартість усього інвестованого капіталу (IC × WACC). Якщо ROIC < WACC, то навіть при формальному прибутку власники втрачають економічну вартість.`
+      },
+      {
+        q: `Підприємство закриває збиткову галузь виробництва і переходить у принципово нову індустрію зі зміною місії, технологій та номенклатури. Який це рівень змін за Ковальчуком К. Ф.?`,
+        options: [
+          `Помірні зміни`,
+          `Тактичне коригування`,
+          `Докорінна реорганізація`,
+          `Оперативна оптимізація`
+        ],
+        correct: 2,
+        explain: `Докорінна реорганізація передбачає вихід з однієї галузі й перехід в іншу зі зміною місії, ресурсної бази та продуктів і несе найбільші управлінські труднощі.`
+      },
+      {
+        q: `Який стиль управління змінами за А. Буржуа найдоцільніший в умовах гострої кризи та критичного дефіциту часу на переговори?`,
+        options: [
+          `Командирський (авторитарний)`,
+          `Культурологічний`,
+          `Непряме спостереження`,
+          `Виключно самоврядування`
+        ],
+        correct: 0,
+        explain: `У гострій кризі, коли зволікання загрожує існуванню компанії, командирський підхід забезпечує швидкість рішень, хоча надалі потребує переходу до партнерського чи культурологічного закріплення.`
+      },
+      {
+        q: `Що Ковальчук К. Ф. називає однією з головних перешкод у практичному управлінні стратегічними змінами?`,
+        options: [
+          `Надмірну кількість молодих фахівців у штаті`,
+          `Консерватизм керівників щодо неефективних та застарілих проєктів, від яких потрібно вчасно відмовитися`,
+          `Використання міжнародних стандартів фінансової звітності`,
+          `Наявність системи KPI`
+        ],
+        correct: 1,
+        explain: `Емоційна та фінансова прив’язаність керівництва до застарілих, але збиткових напрямків заважає перенаправити ресурси на перспективні трансформації.`
+      }
+    ];
+
+    /* ======================================================================
+       STATE MANAGEMENT (Persisted via window.notebookAppApi)
+       ====================================================================== */
+
+    let appState = {
+      completedSections: [],
+      controlContext: 'general',
+      algoScenario: 'all',
+      bscPerspective: 'finance',
+      kpiFacts: [14.5, 64, 92, 26],
+      criteriaScores: [4, 4, 3, 5, 3],
+      changeLevelFilter: 'all',
+      activeStereotype: 0,
+      activeCase: 'np',
+      fcIndex: 0,
+      fcFlipped: false,
+      fcMastered: [],
+      quizIndex: 0,
+      quizAnswers: {}
+    };
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silent fallback in standalone preview without host
+      }
+    }
+
+    /* ======================================================================
+       INTERACTIVE HANDLERS (Hoisted function declarations)
+       ====================================================================== */
+
+    function toggleSectionComplete(secId) {
+      const idx = appState.completedSections.indexOf(secId);
+      if (idx === -1) {
+        appState.completedSections.push(secId);
+      } else {
+        appState.completedSections.splice(idx, 1);
+      }
+      renderSectionCompletionUI();
+      saveAppState();
+    }
+
+    function renderSectionCompletionUI() {
+      const sections = ['q1', 'q2', 'q3', 'q4'];
+      let doneCount = 0;
+      sections.forEach(function(id) {
+        const isDone = appState.completedSections.indexOf(id) !== -1;
+        if (isDone) doneCount++;
+        const btn = document.getElementById('mark-' + id);
+        if (btn) {
+          btn.textContent = isDone ? 'Опрацьовано ✓' : 'Позначити як опрацьоване';
+          btn.classList.toggle('btn-done', isDone);
+        }
+        const navLink = document.querySelector('.nav-link[data-sec="' + id + '"]');
+        if (navLink) {
+          navLink.classList.toggle('completed', isDone);
+        }
+      });
+
+      const pct = Math.round((doneCount / sections.length) * 100);
+      const label = document.getElementById('progress-label');
+      const fill = document.getElementById('progress-fill');
+      if (label) label.textContent = 'Опрацьовано: ' + doneCount + ' / 4 питань';
+      if (fill) fill.style.width = pct + '%';
+    }
+
+    function setControlContext(ctx) {
+      appState.controlContext = ctx;
+      ['general', 'retail', 'it'].forEach(function(key) {
+        const btn = document.getElementById('ctrl-ctx-' + key);
+        if (btn) btn.classList.toggle('btn-primary', key === ctx);
+      });
+      const tbody = document.getElementById('control-compare-body');
+      if (!tbody) return;
+      const rows = controlComparisonData[ctx] || controlComparisonData.general;
+      tbody.innerHTML = rows.map(function(r) {
+        return '<tr><td><strong>' + r.crit + '</strong></td><td>' + r.strat + '</td><td>' + r.oper + '</td></tr>';
+      }).join('');
+      saveAppState();
+    }
+
+    function highlightAlgoScenario(sc) {
+      appState.algoScenario = sc;
+      ['all', 'ok', 'op', 'strat'].forEach(function(key) {
+        const btn = document.getElementById('algo-btn-' + key);
+        if (btn) btn.classList.toggle('btn-primary', key === sc);
+      });
+
+      document.querySelectorAll('.svg-node, .svg-edge').forEach(function(el) {
+        const list = (el.getAttribute('data-sc') || '').split(' ');
+        if (sc === 'all' || list.indexOf(sc) !== -1) {
+          el.classList.remove('dimmed');
+        } else {
+          el.classList.add('dimmed');
+        }
+      });
+
+      const explain = document.getElementById('algo-explain-box');
+      if (explain) explain.innerHTML = algoExplanations[sc] || algoExplanations.all;
+      saveAppState();
+    }
+
+    function updateCriteriaScore() {
+      const ids = ['consistency', 'consonance', 'feasibility', 'advantage', 'risk'];
+      const names = ['Послідовність', 'Узгодженість', 'Здійсненність', 'Конкурентна перевага', 'Прийнятність ризику'];
+      let total = 0;
+      let minVal = 6;
+      let minNames = [];
+
+      ids.forEach(function(id, idx) {
+        const input = document.getElementById('crit-' + id);
+        const span = document.getElementById('val-' + id);
+        if (!input) return;
+        const val = parseInt(input.value, 10) || 3;
+        appState.criteriaScores[idx] = val;
+        if (span) span.textContent = String(val);
+        total += val;
+        if (val < minVal) {
+          minVal = val;
+          minNames = [names[idx]];
+        } else if (val === minVal) {
+          minNames.push(names[idx]);
+        }
+      });
+
+      const readout = document.getElementById('crit-total-readout');
+      const tagWrap = document.getElementById('crit-status-tag');
+      const advice = document.getElementById('crit-advice-text');
+      if (readout) readout.textContent = total + ' / 25';
+
+      if (tagWrap && advice) {
+        if (total >= 20 && minVal >= 3) {
+          tagWrap.innerHTML = '<span class="tag tag-pos">ВИСОКА ЖИТТЄЗДАТНІСТЬ</span>';
+          advice.textContent = 'Стратегія добре збалансована і відповідає можливостям підприємства. Підтримуйте моніторинг ключової зони уваги: «' + minNames.join('», «') + '» (' + minVal + '/5).';
+        } else if (total >= 14 && minVal >= 2) {
+          tagWrap.innerHTML = '<span class="tag">ПОТРЕБУЄ ДООПРАЦЮВАННЯ</span>';
+          advice.textContent = 'Стратегія має потенціал, але вразлива за критерієм «' + minNames.join('», «') + '» (' + minVal + '/5). До запуску варто усунути цю прогалину.';
+        } else {
+          tagWrap.innerHTML = '<span class="tag tag-err">КРИТИЧНИЙ РИЗИК ПРОВАЛУ</span>';
+          advice.textContent = 'Обрану стратегію реалізовувати небезпечно через провал за критерієм «' + minNames.join('», «') + '» (' + minVal + '/5). Потрібен перегляд альтернатив.';
+        }
+      }
+      saveAppState();
+    }
+
+    function selectBscPerspective(key) {
+      appState.bscPerspective = key;
+      ['finance', 'clients', 'process', 'learning'].forEach(function(k) {
+        const btn = document.getElementById('bsc-btn-' + k);
+        if (btn) btn.classList.toggle('active', k === key);
+      });
+      const data = bscDetails[key] || bscDetails.finance;
+      const tagEl = document.getElementById('bsc-detail-tag');
+      const titleEl = document.getElementById('bsc-detail-title');
+      const descEl = document.getElementById('bsc-detail-desc');
+      const kpisEl = document.getElementById('bsc-detail-kpis');
+      if (tagEl) tagEl.textContent = data.tag;
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (kpisEl) {
+        kpisEl.innerHTML = data.kpis.map(function(item) {
+          return '<li style="margin-bottom: 0.35rem;">' + item + '</li>';
+        }).join('');
+      }
+      saveAppState();
+    }
+
+    function renderKpiMatrix() {
+      const tbody = document.getElementById('kpi-matrix-body');
+      if (!tbody) return;
+      let weightedSum = 0;
+      tbody.innerHTML = kpiRows.map(function(row, idx) {
+        const fact = appState.kpiFacts[idx] !== undefined ? appState.kpiFacts[idx] : row.fact;
+        const ratio = Math.min(130, Math.round((fact / row.plan) * 1000) / 10);
+        weightedSum += (ratio * row.weight) / 100;
+        const badgeCls = ratio >= 100 ? 'tag-pos' : (ratio >= 90 ? '' : 'tag-err');
+        return '<tr>' +
+          '<td><strong>' + row.name + '</strong></td>' +
+          '<td>' + row.bsc + '</td>' +
+          '<td class="num-cell">' + row.weight + '%</td>' +
+          '<td class="num-cell">' + row.plan + '</td>' +
+          '<td class="num-cell"><input type="number" step="0.5" min="0" value="' + fact + '" aria-label="Факт для ' + row.name + '" oninput="updateKpiFact(' + idx + ', this.value)" style="width: 90px; text-align: right; min-height: 36px; padding: 0.25rem 0.45rem;"></td>' +
+          '<td class="num-cell"><span class="tag ' + badgeCls + '" id="kpi-ratio-' + idx + '">' + ratio.toFixed(1) + '%</span></td>' +
+          '</tr>';
+      }).join('');
+
+      const totalEl = document.getElementById('kpi-total-index');
+      if (totalEl) totalEl.textContent = weightedSum.toFixed(1) + '%';
+    }
+
+    function updateKpiFact(idx, rawVal) {
+      const val = parseFloat(rawVal);
+      if (isNaN(val) || val < 0) return;
+      appState.kpiFacts[idx] = val;
+      let weightedSum = 0;
+      kpiRows.forEach(function(row, i) {
+        const f = appState.kpiFacts[i] !== undefined ? appState.kpiFacts[i] : row.fact;
+        const ratio = Math.min(130, Math.round((f / row.plan) * 1000) / 10);
+        weightedSum += (ratio * row.weight) / 100;
+        const badge = document.getElementById('kpi-ratio-' + i);
+        if (badge) {
+          badge.textContent = ratio.toFixed(1) + '%';
+          badge.className = 'tag ' + (ratio >= 100 ? 'tag-pos' : (ratio >= 90 ? '' : 'tag-err'));
+        }
+      });
+      const totalEl = document.getElementById('kpi-total-index');
+      if (totalEl) totalEl.textContent = weightedSum.toFixed(1) + '%';
+      saveAppState();
+    }
+
+    function setEvaPreset(nopat, ic, wacc) {
+      const nEl = document.getElementById('eva-nopat');
+      const iEl = document.getElementById('eva-ic');
+      const wEl = document.getElementById('eva-wacc');
+      if (nEl) nEl.value = nopat;
+      if (iEl) iEl.value = ic;
+      if (wEl) wEl.value = wacc;
+      calcEva();
+    }
+
+    function calcEva() {
+      const nEl = document.getElementById('eva-nopat');
+      const iEl = document.getElementById('eva-ic');
+      const wEl = document.getElementById('eva-wacc');
+      const wSpan = document.getElementById('eva-wacc-val');
+      const valEl = document.getElementById('eva-val-text');
+      const interpEl = document.getElementById('eva-interpret');
+      if (!nEl || !iEl || !wEl || !valEl || !interpEl) return;
+
+      const nopat = parseFloat(nEl.value) || 0;
+      const ic = Math.max(1, parseFloat(iEl.value) || 1);
+      const wacc = parseFloat(wEl.value) || 0;
+      if (wSpan) wSpan.textContent = String(wacc);
+
+      const capitalCharge = ic * (wacc / 100);
+      const eva = Math.round(nopat - capitalCharge);
+      const roic = ((nopat / ic) * 100).toFixed(1);
+
+      if (eva > 0) {
+        valEl.textContent = '+' + eva + ' тис. грн';
+        valEl.style.color = 'var(--positive)';
+        interpEl.textContent = 'ROIC (' + roic + '%) перевищує WACC (' + wacc + '%) — стратегія генерує економічний прибуток і нарощує вартість бізнесу.';
+      } else if (eva === 0) {
+        valEl.textContent = '0 тис. грн';
+        valEl.style.color = 'var(--on-surface)';
+        interpEl.textContent = 'ROIC дорівнює WACC (' + wacc + '%) — бізнес лише покриває вартість залученого капіталу.';
+      } else {
+        valEl.textContent = eva + ' тис. грн';
+        valEl.style.color = 'var(--error)';
+        interpEl.textContent = 'Навіть за додатного бухгалтерського прибутку ROIC (' + roic + '%) нижчий за WACC (' + wacc + '%) — стратегія руйнує вартість капіталу.';
+      }
+    }
+
+    function filterChangeLevels(lvl) {
+      appState.changeLevelFilter = lvl;
+      ['all', '1', '2', '3'].forEach(function(k) {
+        const btn = document.getElementById('lvl-btn-' + k);
+        if (btn) btn.classList.toggle('btn-primary', k === lvl);
+      });
+      const tbody = document.getElementById('levels-table-body');
+      if (!tbody) return;
+      const rows = changeLevelsData.filter(function(item) {
+        return lvl === 'all' || item.level === lvl;
+      });
+      tbody.innerHTML = rows.map(function(r) {
+        return '<tr><td><strong>' + r.level + '. ' + r.name + '</strong></td><td>' + r.what + '</td><td>' + r.org + '</td><td>' + r.diff + '</td><td>' + r.ex + '</td></tr>';
+      }).join('');
+      saveAppState();
+    }
+
+    function selectStereotype(idx) {
+      appState.activeStereotype = idx;
+      for (let i = 0; i < stereotypesData.length; i++) {
+        const btn = document.getElementById('st-btn-' + i);
+        if (btn) btn.classList.toggle('active', i === idx);
+      }
+      const item = stereotypesData[idx] || stereotypesData[0];
+      const titleEl = document.getElementById('st-resp-title');
+      const reasonEl = document.getElementById('st-resp-reason');
+      const actionEl = document.getElementById('st-resp-action');
+      if (titleEl) titleEl.textContent = item.title;
+      if (reasonEl) reasonEl.textContent = item.reason;
+      if (actionEl) actionEl.innerHTML = item.action;
+      saveAppState();
+    }
+
+    function recommendLeadershipStyle() {
+      const urgEl = document.getElementById('style-urgency');
+      const resEl = document.getElementById('style-resistance');
+      const nameEl = document.getElementById('style-rec-name');
+      const whyEl = document.getElementById('style-rec-why');
+      if (!urgEl || !resEl || !nameEl || !whyEl) return;
+
+      const u = urgEl.value;
+      const r = resEl.value;
+      let styleName = '';
+      let reason = '';
+
+      if (u === 'high' && (r === 'high' || r === 'medium')) {
+        styleName = 'Командирський + Контролерський';
+        reason = 'Через гострий дефіцит часу потрібні жорсткі централізовані рішення для стабілізації ситуації та щоденний контроль ключових ліній виживання.';
+      } else if (u === 'high' && r === 'low') {
+        styleName = 'Чемпіонський (делегування лідерам)';
+        reason = 'Висока терміновість при лояльній команді дозволяє миттєво запустити автономні проєктні групи під керівництвом проактивних лідерів змін.';
+      } else if (u === 'medium' && r === 'high') {
+        styleName = 'Партнерський + залучення агентів змін';
+        reason = 'Сильний опір не можна долати лише наказами при середній терміновості — залучення неформальних лідерів до проєктування рішень знімає саботаж.';
+      } else if (u === 'low' && r === 'high') {
+        styleName = 'Культурологічний підхід';
+        reason = 'Довгий горизонт дозволяє системно переналаштувати цінності, навчання та норми поведінки, зробивши зміни природною частиною корпоративної культури.';
+      } else {
+        styleName = 'Партнерський (співробітництво)';
+        reason = 'Поєднання помірної динаміки та відкритості персоналу створює ідеальні умови для спільної розробки й сталого впровадження перетворень.';
+      }
+
+      nameEl.textContent = styleName;
+      whyEl.textContent = reason;
+    }
+
+    function selectCompanyCase(key) {
+      appState.activeCase = key;
+      ['np', 'rozetka', 'kyivstar', 'metinvest'].forEach(function(k) {
+        const tab = document.getElementById('case-tab-' + k);
+        if (tab) tab.classList.toggle('active', k === key);
+      });
+      const c = companyCasesData[key] || companyCasesData.np;
+      const panel = document.getElementById('case-detail-panel');
+      if (!panel) return;
+      panel.innerHTML =
+        '<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap: var(--space-sm); margin-bottom: var(--space-md); border-bottom: var(--card-border); padding-bottom: var(--space-sm);">' +
+          '<div><span class="figure-card-label">' + c.sector + '</span><h3 style="font-size:1.35rem;">' + c.name + '</h3></div>' +
+          '<span class="tag tag-teal">УКРАЇНСЬКИЙ КЕЙС</span>' +
+        '</div>' +
+        '<div class="card-grid-2">' +
+          '<div><span class="figure-card-label">1. Драйвер стратегічних змін</span><p>' + c.driver + '</p>' +
+          '<span class="figure-card-label">2. Класифікація рівня змін</span><p>' + c.level + '</p></div>' +
+          '<div><span class="figure-card-label">3. Ключові індикатори контролю (KPI / BSC)</span><p>' + c.control + '</p>' +
+          '<span class="figure-card-label">4. Стиль управління змінами (за А. Буржуа)</span><p>' + c.leadership + '</p></div>' +
+        '</div>';
+      saveAppState();
+    }
+
+    /* ======================================================================
+       FLASHCARDS & QUIZ
+       ====================================================================== */
+
+    function renderFlashcard() {
+      const card = flashcardsData[appState.fcIndex] || flashcardsData[0];
+      const box = document.getElementById('flashcard-box');
+      const sideLabel = document.getElementById('fc-side-label');
+      const content = document.getElementById('fc-content');
+      const hint = document.getElementById('fc-hint');
+      const counter = document.getElementById('fc-counter');
+      const badge = document.getElementById('fc-status-badge');
+      const masteredCount = document.getElementById('fc-mastered-count');
+      const markBtn = document.getElementById('fc-mark-btn');
+
+      if (counter) counter.textContent = (appState.fcIndex + 1) + ' / ' + flashcardsData.length;
+      if (masteredCount) masteredCount.textContent = String(appState.fcMastered.length);
+
+      const isMastered = appState.fcMastered.indexOf(appState.fcIndex) !== -1;
+      if (markBtn) {
+        markBtn.textContent = isMastered ? 'Засвоєно ✓' : 'Позначити «Знаю»';
+        markBtn.classList.toggle('btn-done', isMastered);
+      }
+
+      if (box) box.classList.toggle('flipped', appState.fcFlipped);
+      if (appState.fcFlipped) {
+        if (sideLabel) sideLabel.textContent = 'ВИЗНАЧЕННЯ (НАТИСНІТЬ, ЩОБ ПОВЕРНУТИ)';
+        if (content) {
+          content.textContent = card.def;
+          content.style.fontSize = '1.08rem';
+          content.style.fontFamily = 'var(--font-body)';
+          content.style.fontWeight = '500';
+        }
+        if (hint) hint.textContent = 'Термін: ' + card.term;
+        if (badge) badge.textContent = 'ПОЯСНЕННЯ';
+      } else {
+        if (sideLabel) sideLabel.textContent = 'ПОНЯТТЯ (НАТИСНІТЬ ДЛЯ ВІДПОВІДІ)';
+        if (content) {
+          content.textContent = card.term;
+          content.style.fontSize = '1.4rem';
+          content.style.fontFamily = 'var(--font-headline)';
+          content.style.fontWeight = '600';
+        }
+        if (hint) hint.textContent = 'Спробуйте сформулювати визначення самостійно, перш ніж перевернути картку.';
+        if (badge) badge.textContent = 'ТЕРМІН';
+      }
+    }
+
+    function flipFlashcard() {
+      appState.fcFlipped = !appState.fcFlipped;
+      renderFlashcard();
+      saveAppState();
+    }
+
+    function nextFlashcard() {
+      appState.fcIndex = (appState.fcIndex + 1) % flashcardsData.length;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      saveAppState();
+    }
+
+    function prevFlashcard() {
+      appState.fcIndex = (appState.fcIndex - 1 + flashcardsData.length) % flashcardsData.length;
+      appState.fcFlipped = false;
+      renderFlashcard();
+      saveAppState();
+    }
+
+    function toggleFlashcardMastered() {
+      const idx = appState.fcMastered.indexOf(appState.fcIndex);
+      if (idx === -1) {
+        appState.fcMastered.push(appState.fcIndex);
+      } else {
+        appState.fcMastered.splice(idx, 1);
+      }
+      renderFlashcard();
+      saveAppState();
+    }
+
+    function renderQuiz() {
+      const qIdx = appState.quizIndex;
+      const q = quizQuestions[qIdx] || quizQuestions[0];
+      const numEl = document.getElementById('quiz-q-num');
+      const textEl = document.getElementById('quiz-question-text');
+      const wrapEl = document.getElementById('quiz-options-wrap');
+      const fbEl = document.getElementById('quiz-feedback-box');
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (numEl) numEl.textContent = 'Питання ' + (qIdx + 1) + ' з ' + quizQuestions.length;
+      if (textEl) textEl.textContent = q.q;
+      if (prevBtn) prevBtn.disabled = qIdx === 0;
+      if (nextBtn) nextBtn.textContent = qIdx === quizQuestions.length - 1 ? 'На початок тесту ↺' : 'Наступне питання →';
+
+      const chosen = appState.quizAnswers[qIdx];
+      const answered = chosen !== undefined;
+
+      if (wrapEl) {
+        wrapEl.innerHTML = q.options.map(function(opt, optIdx) {
+          let cls = 'quiz-option';
+          if (answered) {
+            if (optIdx === q.correct) cls += ' correct';
+            else if (optIdx === chosen) cls += ' wrong';
+          }
+          const letter = ['А', 'Б', 'В', 'Г'][optIdx] || String(optIdx + 1);
+          return '<button type="button" class="' + cls + '" ' + (answered ? 'disabled' : '') + ' onclick="answerQuiz(' + optIdx + ')"><span class="index-num">' + letter + '</span><span>' + opt + '</span></button>';
+        }).join('');
+      }
+
+      if (fbEl) {
+        if (answered) {
+          const isOk = chosen === q.correct;
+          fbEl.style.display = 'block';
+          fbEl.className = 'quiz-feedback ' + (isOk ? 'ok' : 'bad');
+          fbEl.innerHTML = '<strong>' + (isOk ? 'Правильно! ' : 'Потребує уточнення. ') + '</strong>' + q.explain;
+        } else {
+          fbEl.style.display = 'none';
+        }
+      }
+
+      updateQuizSummary();
+    }
+
+    function answerQuiz(optIdx) {
+      appState.quizAnswers[appState.quizIndex] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function updateQuizSummary() {
+      let score = 0;
+      let totalAnswered = 0;
+      quizQuestions.forEach(function(q, i) {
+        if (appState.quizAnswers[i] !== undefined) {
+          totalAnswered++;
+          if (appState.quizAnswers[i] === q.correct) score++;
+        }
+      });
+      const scoreEl = document.getElementById('quiz-score-readout');
+      const gradeEl = document.getElementById('quiz-grade-badge');
+      if (scoreEl) scoreEl.textContent = String(score);
+      if (gradeEl) {
+        if (totalAnswered < quizQuestions.length) {
+          gradeEl.textContent = 'ВІДПОВІДЕЙ: ' + totalAnswered + '/' + quizQuestions.length;
+        } else {
+          const pct = Math.round((score / quizQuestions.length) * 100);
+          let ects = 'F';
+          if (pct >= 90) ects = 'A (Відмінно)';
+          else if (pct >= 82) ects = 'B (Добре)';
+          else if (pct >= 74) ects = 'C (Добре)';
+          else if (pct >= 64) ects = 'D (Задовільно)';
+          else if (pct >= 60) ects = 'E (Задовільно)';
+          gradeEl.textContent = 'ЄКТС: ' + ects;
+        }
+      }
+    }
+
+    function nextQuizQuestion() {
+      appState.quizIndex = (appState.quizIndex + 1) % quizQuestions.length;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function prevQuizQuestion() {
+      if (appState.quizIndex > 0) {
+        appState.quizIndex -= 1;
+        renderQuiz();
+        saveAppState();
+      }
+    }
+
+    function resetAllProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Підтвердити скидання?';
+        btn.classList.add('btn-primary');
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Скинути прогрес';
+            btn.classList.remove('btn-primary');
+          }
+        }, 4000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Скинути прогрес';
+        btn.classList.remove('btn-primary');
+      }
+      appState.completedSections = [];
+      appState.fcMastered = [];
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      appState.fcIndex = 0;
+      appState.fcFlipped = false;
+      renderSectionCompletionUI();
+      renderFlashcard();
+      renderQuiz();
+      saveAppState();
+    }
+
+    /* ======================================================================
+       SCROLL SPY & REVEAL OBSERVER
+       ====================================================================== */
+
+    function initObservers() {
+      const revealEls = document.querySelectorAll('.reveal-section');
+      if ('IntersectionObserver' in window) {
+        const revObs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revObs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        revealEls.forEach(function(el) { revObs.observe(el); });
+
+        const spyObs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              document.querySelectorAll('.nav-link').forEach(function(link) {
+                link.classList.toggle('active', link.getAttribute('data-sec') === id);
+              });
+            }
+          });
+        }, { rootMargin: '-20% 0px -65% 0px' });
+        document.querySelectorAll('.lecture-section').forEach(function(sec) {
+          spyObs.observe(sec);
+        });
+      } else {
+        revealEls.forEach(function(el) { el.classList.add('visible'); });
+      }
+    }
+
+    /* ======================================================================
+       BOOT & STATE HYDRATION
+       ====================================================================== */
+
+    async function initLecturePortal() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign(appState, saved);
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+
+      // Hydrate sliders for criteria
+      const critIds = ['consistency', 'consonance', 'feasibility', 'advantage', 'risk'];
+      critIds.forEach(function(id, idx) {
+        const el = document.getElementById('crit-' + id);
+        if (el && appState.criteriaScores[idx] !== undefined) {
+          el.value = appState.criteriaScores[idx];
+        }
+      });
+
+      renderSectionCompletionUI();
+      setControlContext(appState.controlContext);
+      highlightAlgoScenario(appState.algoScenario);
+      updateCriteriaScore();
+      selectBscPerspective(appState.bscPerspective);
+      renderKpiMatrix();
+      calcEva();
+      filterChangeLevels(appState.changeLevelFilter);
+      selectStereotype(appState.activeStereotype);
+      recommendLeadershipStyle();
+      selectCompanyCase(appState.activeCase);
+      renderFlashcard();
+      renderQuiz();
+      initObservers();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initLecturePortal);
+  </script>
+</body>
+</html>
